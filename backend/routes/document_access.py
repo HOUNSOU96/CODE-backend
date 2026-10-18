@@ -1,3 +1,4 @@
+from utils.device_types import normalize_device_type, is_mobile_device
 from fastapi import APIRouter, Depends, HTTPException, Header
 from pydantic import BaseModel, EmailStr
 from sqlalchemy.orm import Session
@@ -402,10 +403,10 @@ def activate_device(
             )
 
         device.is_active = True
-        device.is_mobile = True
-        device.device_type = (
+        device.device_type = normalize_device_type(
             data.device_type or "android"
         )
+        device.is_mobile = is_mobile_device(device.device_type)
         device.last_seen = datetime.utcnow()
 
     else:
@@ -413,10 +414,12 @@ def activate_device(
         device = UserDevice(
             user_id=user.id,
             device_id=device_id,
-            device_type=(
+            device_type=normalize_device_type(
                 data.device_type or "android"
             ),
-            is_mobile=True,
+            is_mobile=is_mobile_device(
+                data.device_type or "android"
+            ),
             is_active=True,
             created_at=datetime.utcnow(),
             last_seen=datetime.utcnow(),

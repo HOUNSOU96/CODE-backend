@@ -181,6 +181,11 @@ origins = [
 
     "https://code-frontend-rho.vercel.app",
     "https://moravi.vercel.app",
+
+    # Application mobile CODE avec Capacitor
+    "https://localhost",
+    "http://localhost",
+    "capacitor://localhost",
 ]
 
 if os.environ.get("FRONTEND_CODE"):

@@ -1,3 +1,4 @@
+from utils.device_types import normalize_device_type, is_mobile_device
 import hmac
 import os
 from datetime import datetime
@@ -157,7 +158,7 @@ async def complete_job(
 
     email = metadata.get("beneficiary_email", "").strip().lower()
     device_id = metadata.get("device_id", "")
-    device_type = metadata.get("device_type", "unknown")
+    device_type = normalize_device_type(metadata.get("device_type", "unknown"))
     activation_type = metadata.get("activation_type", "self")
     filename = Path(metadata.get("document_filename", "document-personnalise.pdf")).name
 
@@ -207,7 +208,7 @@ async def complete_job(
             user_id=user.id,
             device_id=device_id,
             device_type=device_type,
-            is_mobile=device_type in ("mobile", "tablet"),
+            is_mobile=is_mobile_device(device_type),
             is_active=True,
             created_at=now,
             last_seen=now,
@@ -218,7 +219,7 @@ async def complete_job(
         device.is_active = True
         device.last_seen = now
         device.device_type = device_type
-        device.is_mobile = device_type in ("mobile", "tablet")
+        device.is_mobile = is_mobile_device(device_type)
 
     directory = SECURE_DOCUMENTS_DIR / str(activation.id)
     directory.mkdir(parents=True, exist_ok=True)

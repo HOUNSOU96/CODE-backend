@@ -1,3 +1,4 @@
+from utils.device_types import normalize_device_type, is_mobile_device
 from fastapi import (
 
     APIRouter,
@@ -1117,15 +1118,7 @@ async def activate_document(
 
 
 
-    device_type_value = (
-
-        device_type.strip().lower()
-
-        if device_type
-
-        else "unknown"
-
-    )
+    device_type_value = normalize_device_type(device_type)
 
 
 
@@ -2640,13 +2633,7 @@ async def activate_document(
 
                 device_type=device_type_value,
 
-                is_mobile=(
-
-                    device_type_value
-
-                    in ["mobile", "tablet"]
-
-                ),
+                is_mobile=is_mobile_device(device_type_value),
 
                 is_active=True,
 
@@ -2758,13 +2745,7 @@ async def activate_document(
 
 
 
-            device.is_mobile = (
-
-                device_type_value
-
-                in ["mobile", "tablet"]
-
-            )
+            device.is_mobile=is_mobile_device(device_type_value)
 
 
 
