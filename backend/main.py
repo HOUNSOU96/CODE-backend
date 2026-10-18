@@ -2785,11 +2785,27 @@ def normalize_string(s: str) -> str:
     return unicodedata.normalize("NFKD", s).encode("ASCII", "ignore").decode().lower().strip()
 
 def get_niveaux_inferieurs(niveau: str) -> List[str]:
-    niveaux_ordre = ['6e', '5e', '4e', '3e', '2nde', '1ere', 'Tle']
+    # Utiliser une appellation canonique pour chaque niveau.
+    niveaux_ordre = ['6e', '5e', '4e', '3e', '2nde', '1ere', 'terminale']
+
     niveau_norm = normalize_string(niveau)
-    for i, n in enumerate(niveaux_ordre):
-        if normalize_string(n) == niveau_norm:
-            return niveaux_ordre[:i+1]
+
+    alias_niveaux = {
+        'seconde': '2nde',
+        'premiere': '1ere',
+        'terminal': 'terminale',
+        'tle': 'terminale',
+    }
+    niveau_norm = alias_niveaux.get(niveau_norm, niveau_norm)
+
+    niveaux_normalises = [
+        normalize_string(n) for n in niveaux_ordre
+    ]
+
+    for i, n in enumerate(niveaux_normalises):
+        if n == niveau_norm:
+            return niveaux_ordre[:i + 1]
+
     return [niveau]
 
 def load_videos() -> List[dict]:
@@ -2904,6 +2920,8 @@ def get_remediation_videos(niveau: str = Query(...)):
         "id": v["id"],
         "titre": v["titre"],
         "niveau": v["niveau"],
+        "serie": v.get("serie"),
+        "matiere": v.get("matiere"),
         "fichier": v.get("fichier") or v.get("videoUrl"),
         "mois": v.get("mois"),     # optionnel
         "notions": v.get("notions"),
