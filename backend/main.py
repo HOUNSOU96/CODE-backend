@@ -46,6 +46,7 @@ from routes.question_messages import router as question_messages_router
 from routes.ia import router as ia_router
 from pydantic import BaseModel, ConfigDict, Field
 from routes.school import router as school_router
+from routes.gestion_questions import router as gestion_questions_router
 
 
 # -------------------- Initialisation -------------------- #
@@ -2927,7 +2928,10 @@ def get_remediation_videos(niveau: str = Query(...)):
         "notions": v.get("notions"),
         "prerequis": v.get("prerequis"),
         "enseignant": v.get("enseignant"),
-        "questions": v.get("questions"),
+        "questions": [
+            q for q in (v.get("questions") or [])
+            if isinstance(q, dict) and q.get("is_active", True) is not False
+        ],
         "videoUrl": v.get("videoUrl"),
 
         # 👉 Ajout demandé : Exercices transmis au frontend
