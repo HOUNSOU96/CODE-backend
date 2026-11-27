@@ -121,6 +121,51 @@ def ecrire_json(path: Path, data):
         raise
 
 
+
+
+def collecter_identifiants(objet, resultat):
+    """Collecte récursivement les identifiants des contenus JSON."""
+    if isinstance(objet, dict):
+        if objet.get("id") is not None:
+            resultat.add(str(objet["id"]))
+        for valeur in objet.values():
+            collecter_identifiants(valeur, resultat)
+    elif isinstance(objet, list):
+        for element in objet:
+            collecter_identifiants(element, resultat)
+
+
+def nouvel_identifiant(prefixe, reserves=None):
+    """Génère un identifiant absent des deux fichiers JSON."""
+    existants = reserves if reserves is not None else set()
+
+    for fichier in (QUESTIONS_FILE, VIDEOS_FILE):
+        collecter_identifiants(lire_json(fichier), existants)
+
+    while True:
+        identifiant = f"{prefixe}_{uuid.uuid4().hex}"
+        if identifiant not in existants:
+            if reserves is not None:
+                reserves.add(identifiant)
+            return identifiant
+
+
+def attribuer_ids_questions_embarquees(objet, reserves):
+    """Attribue de nouveaux identifiants aux questions et exercices imbriqués."""
+    if isinstance(objet, dict):
+        for cle, valeur in objet.items():
+            if cle in ("questions", "exercices") and isinstance(valeur, list):
+                for element in valeur:
+                    if isinstance(element, dict):
+                        element["id"] = nouvel_identifiant("q", reserves)
+                        attribuer_ids_questions_embarquees(element, reserves)
+            elif isinstance(valeur, (dict, list)):
+                attribuer_ids_questions_embarquees(valeur, reserves)
+    elif isinstance(objet, list):
+        for element in objet:
+            attribuer_ids_questions_embarquees(element, reserves)
+
+
 def normaliser_niveau(value):
     value = str(value or "").strip().lower()
     return "1ère" if value == "1ere" else value
@@ -438,6 +483,7 @@ def ajouter_question_banque(
     with _lock:
         questions = lire_json(QUESTIONS_FILE)
         question = valider_question(dict(data))
+        question["id"] = nouvel_identifiant("q")
         exiger_contexte(question, contexte_niveau, contexte_serie, contexte_sous_serie)
         verifier_matiere(user, question.get("matiere"))
         if any(str(q.get("id")) == question["id"] for q in questions):
@@ -499,6 +545,9 @@ def ajouter_video(
     with _lock:
         videos = lire_json(VIDEOS_FILE)
         video = valider_video(dict(data))
+        reserves = set()
+        video["id"] = nouvel_identifiant("video", reserves)
+        attribuer_ids_questions_embarquees(video, reserves)
         exiger_contexte(video, contexte_niveau, contexte_serie, contexte_sous_serie)
         verifier_matiere(user, video.get("matiere"))
         videos.append(video)
@@ -561,6 +610,7 @@ def ajouter_question_video(
         exiger_contexte(videos[video_index], contexte_niveau, contexte_serie, contexte_sous_serie)
         verifier_matiere(user, videos[video_index].get("matiere"))
         question = valider_question(dict(data), video=True)
+        question["id"] = nouvel_identifiant("q")
         questions = videos[video_index].setdefault("questions", [])
         if any(str(q.get("id")) == question["id"] for q in questions):
             raise HTTPException(status_code=409, detail="Cet identifiant existe déjà dans cette vidéo.")
