@@ -14696,7 +14696,7 @@
           "-5",
           "25"
         ],
-        "bonne_reponse": "|-5|",
+        "bonne_reponse": "|−5|",
         "duration": 45
       },
       {
@@ -15026,7 +15026,7 @@
           "5/5 = 1",
           "(17)/5 = 17/5"
         ],
-        "bonne_reponse": "−1",
+        "bonne_reponse": "(−5)/5 = −1",
         "duration": 75
       },
       {
@@ -18968,7 +18968,7 @@
           "π ×25² =625π",
           "⅓ π ×7 ×25 =?"
         ],
-        "bonne_reponse": "175π cm²",
+        "bonne_reponse": "π ×7 ×25 =175π cm²",
         "duration": 60
       },
       {
@@ -20283,7 +20283,8 @@
           "x³ + 3x² + 5x + 3",
           "x³ + x² + 3x + 3",
           "x³ + 2x² + 3x + 1",
-          "x³ + 3x² + 2x + 3"
+          "x³ + 3x² + 2x + 3",
+          "x³ + 3x² + 3x + 3"
         ],
         "bonne_reponse": "x³ + 3x² + 3x + 3",
         "duration": 45
@@ -20693,7 +20694,7 @@
           "(x + 4)(x − 3)",
           "(√3x + 2)(2x + 1)"
         ],
-        "bonne_reponse": "7(√3x + 2)",
+        "bonne_reponse": "(√3x + 2)[(x + 4) − (x − 3)]",
         "duration": 60
       },
       {
@@ -20814,7 +20815,7 @@
           "x(x + 9)",
           "(x + 9)(x - 1)"
         ],
-        "bonne_reponse": "(x + 3)(x + 3)",
+        "bonne_reponse": "(x + 3)²",
         "duration": 45
       },
       {
@@ -23240,110 +23241,6 @@
     "enseignant": "deogratiashounsou@gmail.com",
     "matiere": "maths",
     "serie": "none"
-  },
-  {
-    "id": "video64",
-    "titre": "Statistique(3e)",
-    "niveau": "tle",
-    "serie": "a1",
-    "mois": [
-      "Septembre",
-      "Avril",
-      "Mai",
-      "Juin",
-      "Juillet",
-      "Août"
-    ],
-    "videoUrl": "https://www.youtube.com/watch?v=-7Db42jJRuo",
-    "notions": [
-      "Statistique(3e)"
-    ],
-    "prerequis": [
-      "Entiers naturels(6e)",
-      "Division dans IN(5e)",
-      "Arithmétiques: PPCM-PGCD(4e)",
-      "Nombres décimaux arithmétiques(6e)",
-      "Nombres décimaux relatifs(4e)",
-      "Fractions(6e)",
-      "Fractions(5e)",
-      "Nombres rationnels(4e)",
-      "Proportionnalité(6e)",
-      "Statistique(6e)",
-      "Proportionnalité(5e)",
-      "Proportionnalité(4e)",
-      "Statistique(4e)",
-      "Application linéaire(3e)"
-    ],
-    "questions": [
-      {
-        "id": "statist1",
-        "question": "Qu'est-ce qu'une statistique ?",
-        "choix": [
-          "Une méthode pour calculer des proportions",
-          "Une méthode pour analyser des données",
-          "Une méthode pour comparer des figures géométriques",
-          "Une méthode pour déterminer des angles"
-        ],
-        "bonne_reponse": "Une méthode pour analyser des données",
-        "niveau": "3e",
-        "notion": "Statistique(3e)",
-        "duration": 20
-      }
-    ],
-    "enseignant": "deogratiashounsou@gmail.com",
-    "matiere": "maths"
-  },
-  {
-    "id": "video65",
-    "titre": "Statist(3e)",
-    "niveau": "1ere",
-    "serie": "a1",
-    "mois": [
-      "Septembre",
-      "Avril",
-      "Mai",
-      "Juin",
-      "Juillet",
-      "Août"
-    ],
-    "videoUrl": "https://www.youtube.com/watch?v=-7Db42jJRuo",
-    "notions": [
-      "Statistique(3e)"
-    ],
-    "prerequis": [
-      "Entiers naturels(6e)",
-      "Division dans IN(5e)",
-      "Arithmétiques: PPCM-PGCD(4e)",
-      "Nombres décimaux arithmétiques(6e)",
-      "Nombres décimaux relatifs(4e)",
-      "Fractions(6e)",
-      "Fractions(5e)",
-      "Nombres rationnels(4e)",
-      "Proportionnalité(6e)",
-      "Statistique(6e)",
-      "Proportionnalité(5e)",
-      "Proportionnalité(4e)",
-      "Statistique(4e)",
-      "Application linéaire(3e)"
-    ],
-    "questions": [
-      {
-        "id": "statistyy1",
-        "question": "Qu'est-ce qu'une statistique ?",
-        "choix": [
-          "Une méthode pour calculer des proportions",
-          "Une méthode pour analyser des données",
-          "Une méthode pour comparer des figures géométriques",
-          "Une méthode pour déterminer des angles"
-        ],
-        "bonne_reponse": "Une méthode pour analyser des données",
-        "niveau": "3e",
-        "notion": "Statistique(3e)",
-        "duration": 20
-      }
-    ],
-    "enseignant": "deogratiashounsou@gmail.com",
-    "matiere": "maths"
   },
   {
     "id": "video_seconde_a2b_001",
@@ -30304,7 +30201,8 @@
           "-6/20",
           "6/20",
           "-5/9",
-          "1/20"
+          "1/20",
+          "3/10"
         ],
         "bonne_reponse": "3/10",
         "niveau": "2nde",
@@ -39689,7 +39587,8 @@
           "300",
           "500",
           "700",
-          "900"
+          "900",
+          "1000"
         ],
         "bonne_reponse": "1000",
         "niveau": "2nde",
@@ -44392,9 +44291,9 @@
           "S = {-2 ; 2}",
           "S = {-4 ; 4}",
           "S = {0}",
-          "S = ∅"
+          "S = { }"
         ],
-        "bonne_reponse": "S = ∅",
+        "bonne_reponse": "S = { }",
         "niveau": "2nde",
         "notion": "Résolution graphique sans intersection",
         "duration": 30
@@ -44692,6 +44591,2409 @@
         "niveau": "2nde",
         "notion": "Synthèse de la résolution graphique",
         "duration": 50
+      }
+    ],
+    "enseignant": "deogratiashounsou@gmail.com",
+    "matiere": "maths"
+  },
+  {
+    "id": "video_premiere_a2b_039",
+    "titre": "Polynôme du second degré : forme réduite, forme canonique et applications",
+    "niveau": "1ère",
+    "serie": [
+      "A2",
+      "B"
+    ],
+    "mois": [
+      "Janvier",
+      "Février",
+      "Mars",
+      "Septembre",
+      "Octobre",
+      "Novembre",
+      "Décembre",
+      "Avril",
+      "Mai",
+      "Juin",
+      "Juillet",
+      "Août"
+    ],
+    "videoUrl": "https://www.youtube.com/watch?v=MW1nQRm7E54",
+    "notions": [
+      "EQUATIONS ET INEQUATIONS DU SECOND DEGRE DANS ℝ (1ère A2-B)"
+    ],
+    "prerequis": [
+      "Calcul littéral",
+      "Développement d'une expression algébrique",
+      "Factorisation d'une expression",
+      "Identités remarquables",
+      "Fractions et nombres réels",
+      "Calcul d'un carré",
+      "Réduction d'une expression algébrique",
+      "Manipulation des parenthèses"
+    ],
+    "questions": [
+      {
+        "id": "pa2bq1351",
+        "question": "Quelle est la forme réduite d'un polynôme du second degré ?",
+        "choix": [
+          "ax² + bx + c",
+          "ax + b",
+          "ax³ + bx² + c",
+          "a/x + b"
+        ],
+        "bonne_reponse": "ax² + bx + c",
+        "niveau": "1ère",
+        "notion": "Forme réduite",
+        "duration": 25
+      },
+      {
+        "id": "pa2bq1352",
+        "question": "Dans l'expression ax² + bx + c, quelle condition doit vérifier le coefficient a pour obtenir un polynôme du second degré ?",
+        "choix": [
+          "a = 0",
+          "a ≠ 0",
+          "b = 0",
+          "c ≠ 0 obligatoirement"
+        ],
+        "bonne_reponse": "a ≠ 0",
+        "niveau": "1ère",
+        "notion": "Définition du polynôme du second degré",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1353",
+        "question": "Dans le polynôme 3x² - 5x + 2, quel est le coefficient a ?",
+        "choix": [
+          "-5",
+          "2",
+          "3",
+          "5"
+        ],
+        "bonne_reponse": "3",
+        "niveau": "1ère",
+        "notion": "Identification des coefficients",
+        "duration": 25
+      },
+      {
+        "id": "pa2bq1354",
+        "question": "Dans le polynôme 3x² - 5x + 2, quel est le coefficient b ?",
+        "choix": [
+          "3",
+          "-5",
+          "2",
+          "5"
+        ],
+        "bonne_reponse": "-5",
+        "niveau": "1ère",
+        "notion": "Identification des coefficients",
+        "duration": 25
+      },
+      {
+        "id": "pa2bq1355",
+        "question": "Dans le polynôme 3x² - 5x + 2, quel est le coefficient c ?",
+        "choix": [
+          "3",
+          "-5",
+          "2",
+          "0"
+        ],
+        "bonne_reponse": "2",
+        "niveau": "1ère",
+        "notion": "Identification des coefficients",
+        "duration": 25
+      },
+      {
+        "id": "pa2bq1356",
+        "question": "Laquelle des expressions suivantes est un polynôme du second degré ?",
+        "choix": [
+          "2x² + 3x - 1",
+          "4x + 7",
+          "x³ - 2x + 1",
+          "5"
+        ],
+        "bonne_reponse": "2x² + 3x - 1",
+        "niveau": "1ère",
+        "notion": "Reconnaissance d'un polynôme du second degré",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1357",
+        "question": "Pourquoi l'expression 4x + 7 n'est-elle pas un polynôme du second degré ?",
+        "choix": [
+          "Son coefficient dominant est nul pour le terme en x²",
+          "Elle contient une variable",
+          "Elle contient un nombre réel",
+          "Elle comporte deux termes"
+        ],
+        "bonne_reponse": "Son coefficient dominant est nul pour le terme en x²",
+        "niveau": "1ère",
+        "notion": "Reconnaissance du degré d'un polynôme",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1358",
+        "question": "Quelle est la forme canonique générale de ax² + bx + c lorsque a ≠ 0 ?",
+        "choix": [
+          "a(x + b/(2a))² - (b² - 4ac)/(4a)",
+          "a(x - b/(2a))² - (b² - 4ac)/(4a)",
+          "a(x + b/(2a))² - (b² - 4ac)/(4a²)",
+          "a(x + b)² + c"
+        ],
+        "bonne_reponse": "a(x + b/(2a))² - (b² - 4ac)/(4a)",
+        "niveau": "1ère",
+        "notion": "Forme canonique générale",
+        "duration": 50
+      },
+      {
+        "id": "pa2bq1359",
+        "question": "Dans la forme canonique a(x + b/(2a))² - (b² - 4ac)/(4a), quelle condition est imposée à a ?",
+        "choix": [
+          "a = 0",
+          "a ≠ 0",
+          "a = 1 obligatoirement",
+          "a < 0 obligatoirement"
+        ],
+        "bonne_reponse": "a ≠ 0",
+        "niveau": "1ère",
+        "notion": "Forme canonique",
+        "duration": 25
+      },
+      {
+        "id": "pa2bq1360",
+        "question": "Quelle identité remarquable permet de compléter le carré dans une expression du second degré ?",
+        "choix": [
+          "(u + v)² = u² + 2uv + v²",
+          "(u + v)² = u² - v²",
+          "u² + v² = (u + v)(u - v)",
+          "(u - v)² = u² + 2uv + v²"
+        ],
+        "bonne_reponse": "(u + v)² = u² + 2uv + v²",
+        "niveau": "1ère",
+        "notion": "Identité remarquable",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1361",
+        "question": "Quelle est la forme canonique de x² + 2x + 1 ?",
+        "choix": [
+          "(x + 1)²",
+          "(x - 1)²",
+          "(x + 2)²",
+          "x² + 1"
+        ],
+        "bonne_reponse": "(x + 1)²",
+        "niveau": "1ère",
+        "notion": "Mise sous forme canonique",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1362",
+        "question": "Quelle est la forme canonique de x² + 4x + 3 ?",
+        "choix": [
+          "(x + 2)² - 1",
+          "(x + 2)² + 1",
+          "(x - 2)² - 1",
+          "(x + 4)² + 3"
+        ],
+        "bonne_reponse": "(x + 2)² - 1",
+        "niveau": "1ère",
+        "notion": "Complétion du carré",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1363",
+        "question": "Quelle est la forme canonique de x² - 6x + 5 ?",
+        "choix": [
+          "(x - 3)² - 4",
+          "(x + 3)² - 4",
+          "(x - 3)² + 4",
+          "(x - 6)² + 5"
+        ],
+        "bonne_reponse": "(x - 3)² - 4",
+        "niveau": "1ère",
+        "notion": "Complétion du carré",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1364",
+        "question": "Quelle est la forme canonique de x² + 8x + 7 ?",
+        "choix": [
+          "(x + 4)² - 9",
+          "(x + 4)² + 9",
+          "(x - 4)² - 9",
+          "(x + 8)² + 7"
+        ],
+        "bonne_reponse": "(x + 4)² - 9",
+        "niveau": "1ère",
+        "notion": "Complétion du carré",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1365",
+        "question": "Quelle est la forme canonique de 2x² + 4x + 1 ?",
+        "choix": [
+          "2(x + 1)² - 1",
+          "2(x + 1)² + 1",
+          "2(x + 2)² - 1",
+          "2(x - 1)² - 1"
+        ],
+        "bonne_reponse": "2(x + 1)² - 1",
+        "niveau": "1ère",
+        "notion": "Mise en facteur et complétion du carré",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1366",
+        "question": "Quelle est la forme canonique de 2x² - 8x + 3 ?",
+        "choix": [
+          "2(x - 2)² - 5",
+          "2(x + 2)² - 5",
+          "2(x - 4)² + 3",
+          "2(x - 2)² + 5"
+        ],
+        "bonne_reponse": "2(x - 2)² - 5",
+        "niveau": "1ère",
+        "notion": "Mise en facteur et complétion du carré",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1367",
+        "question": "Quelle est la forme canonique de 3x² + 6x + 2 ?",
+        "choix": [
+          "3(x + 1)² - 1",
+          "3(x - 1)² - 1",
+          "3(x + 1)² + 1",
+          "3(x + 2)² + 2"
+        ],
+        "bonne_reponse": "3(x + 1)² - 1",
+        "niveau": "1ère",
+        "notion": "Mise en facteur et complétion du carré",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1368",
+        "question": "Quelle est la forme canonique de x² - 2x - 3 ?",
+        "choix": [
+          "(x - 1)² - 4",
+          "(x + 1)² - 4",
+          "(x - 1)² + 4",
+          "(x - 2)² - 3"
+        ],
+        "bonne_reponse": "(x - 1)² - 4",
+        "niveau": "1ère",
+        "notion": "Complétion du carré",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1369",
+        "question": "Quelle est la forme canonique de x² + 6x + 10 ?",
+        "choix": [
+          "(x + 3)² + 1",
+          "(x + 3)² - 1",
+          "(x - 3)² + 1",
+          "(x + 6)² + 10"
+        ],
+        "bonne_reponse": "(x + 3)² + 1",
+        "niveau": "1ère",
+        "notion": "Complétion du carré",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1370",
+        "question": "Quelle est la forme canonique de x² - 10x + 21 ?",
+        "choix": [
+          "(x - 5)² - 4",
+          "(x + 5)² - 4",
+          "(x - 5)² + 4",
+          "(x - 10)² + 21"
+        ],
+        "bonne_reponse": "(x - 5)² - 4",
+        "niveau": "1ère",
+        "notion": "Complétion du carré",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1371",
+        "question": "Quelle est la forme canonique de 4x² + 8x + 1 ?",
+        "choix": [
+          "4(x + 1)² - 3",
+          "4(x + 1)² + 3",
+          "4(x - 1)² - 3",
+          "4(x + 2)² + 1"
+        ],
+        "bonne_reponse": "4(x + 1)² - 3",
+        "niveau": "1ère",
+        "notion": "Mise en facteur et complétion du carré",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1372",
+        "question": "Quelle est la forme canonique de 3x² - 12x + 7 ?",
+        "choix": [
+          "3(x - 2)² - 5",
+          "3(x + 2)² - 5",
+          "3(x - 2)² + 5",
+          "3(x - 4)² + 7"
+        ],
+        "bonne_reponse": "3(x - 2)² - 5",
+        "niveau": "1ère",
+        "notion": "Mise en facteur et complétion du carré",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1373",
+        "question": "Quelle est la forme canonique de 2x² + 12x + 11 ?",
+        "choix": [
+          "2(x + 3)² - 7",
+          "2(x - 3)² - 7",
+          "2(x + 3)² + 7",
+          "2(x + 6)² + 11"
+        ],
+        "bonne_reponse": "2(x + 3)² - 7",
+        "niveau": "1ère",
+        "notion": "Mise en facteur et complétion du carré",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1374",
+        "question": "Quelle est la forme canonique de -x² + 4x + 1 ?",
+        "choix": [
+          "-(x - 2)² + 5",
+          "-(x + 2)² + 5",
+          "-(x - 2)² - 5",
+          "-(x - 4)² + 1"
+        ],
+        "bonne_reponse": "-(x - 2)² + 5",
+        "niveau": "1ère",
+        "notion": "Forme canonique avec coefficient négatif",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1375",
+        "question": "Quelle est la forme canonique de -2x² - 8x - 3 ?",
+        "choix": [
+          "-2(x + 2)² + 5",
+          "-2(x - 2)² + 5",
+          "-2(x + 2)² - 5",
+          "-2(x + 4)² - 3"
+        ],
+        "bonne_reponse": "-2(x + 2)² + 5",
+        "niveau": "1ère",
+        "notion": "Forme canonique avec coefficient négatif",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1376",
+        "question": "Dans la forme canonique a(x - α)² + β, quelle est l'abscisse du sommet de la parabole ?",
+        "choix": [
+          "α",
+          "-α",
+          "β",
+          "a"
+        ],
+        "bonne_reponse": "α",
+        "niveau": "1ère",
+        "notion": "Sommet et forme canonique",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1377",
+        "question": "Dans la forme canonique a(x - α)² + β, quelle est l'ordonnée du sommet de la parabole ?",
+        "choix": [
+          "a",
+          "α",
+          "β",
+          "-β"
+        ],
+        "bonne_reponse": "β",
+        "niveau": "1ère",
+        "notion": "Sommet et forme canonique",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1378",
+        "question": "Quelle est l'abscisse du sommet de la parabole associée à f(x) = x² + 6x + 5 ?",
+        "choix": [
+          "-6",
+          "-3",
+          "3",
+          "6"
+        ],
+        "bonne_reponse": "-3",
+        "niveau": "1ère",
+        "notion": "Abscisse du sommet",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1379",
+        "question": "Quelle est l'ordonnée du sommet de la parabole associée à f(x) = x² + 6x + 5 ?",
+        "choix": [
+          "-4",
+          "-1",
+          "1",
+          "5"
+        ],
+        "bonne_reponse": "-4",
+        "niveau": "1ère",
+        "notion": "Ordonnée du sommet",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1380",
+        "question": "Quelle est la forme canonique de x² + 2x - 1/9 ?",
+        "choix": [
+          "(x + 1)² - 10/9",
+          "(x - 1)² - 10/9",
+          "(x + 1)² + 10/9",
+          "(x + 2)² - 1/9"
+        ],
+        "bonne_reponse": "(x + 1)² - 10/9",
+        "niveau": "1ère",
+        "notion": "Application : mise sous forme canonique",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1381",
+        "question": "Quelle est la forme canonique de x² + 2x - 9 ?",
+        "choix": [
+          "(x + 1)² - 10",
+          "(x - 1)² - 10",
+          "(x + 1)² + 10",
+          "(x + 2)² - 9"
+        ],
+        "bonne_reponse": "(x + 1)² - 10",
+        "niveau": "1ère",
+        "notion": "Application : mise sous forme canonique",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1382",
+        "question": "Quelle est la forme canonique de x² + 2x - 1 ?",
+        "choix": [
+          "(x + 1)² - 2",
+          "(x - 1)² - 2",
+          "(x + 1)² + 2",
+          "(x + 2)² - 1"
+        ],
+        "bonne_reponse": "(x + 1)² - 2",
+        "niveau": "1ère",
+        "notion": "Application : mise sous forme canonique",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1383",
+        "question": "Quelle est la forme canonique de 5x² + 10x + 2 ?",
+        "choix": [
+          "5(x + 1)² - 3",
+          "5(x - 1)² - 3",
+          "5(x + 1)² + 3",
+          "5(x + 2)² + 2"
+        ],
+        "bonne_reponse": "5(x + 1)² - 3",
+        "niveau": "1ère",
+        "notion": "Mise en facteur et complétion du carré",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1384",
+        "question": "Quelle est la forme canonique de 2x² - 4x - 1 ?",
+        "choix": [
+          "2(x - 1)² - 3",
+          "2(x + 1)² - 3",
+          "2(x - 1)² + 3",
+          "2(x - 2)² - 1"
+        ],
+        "bonne_reponse": "2(x - 1)² - 3",
+        "niveau": "1ère",
+        "notion": "Mise en facteur et complétion du carré",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1385",
+        "question": "Quel est le discriminant du polynôme ax² + bx + c ?",
+        "choix": [
+          "b² - 4ac",
+          "b² + 4ac",
+          "a² - 4bc",
+          "4ac - b"
+        ],
+        "bonne_reponse": "b² - 4ac",
+        "niveau": "1ère",
+        "notion": "Discriminant",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1386",
+        "question": "Pour f(x) = x² + 4x + 3, quelle est la valeur du discriminant Δ ?",
+        "choix": [
+          "4",
+          "8",
+          "16",
+          "28"
+        ],
+        "bonne_reponse": "4",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1387",
+        "question": "Pour f(x) = x² + 4x + 3, quelle forme canonique obtient-on ?",
+        "choix": [
+          "(x + 2)² - 1",
+          "(x + 2)² + 1",
+          "(x - 2)² - 1",
+          "(x + 4)² + 3"
+        ],
+        "bonne_reponse": "(x + 2)² - 1",
+        "niveau": "1ère",
+        "notion": "Lien entre discriminant et forme canonique",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1388",
+        "question": "Quelle est la forme canonique de 3x² + 12x + 7 ?",
+        "choix": [
+          "3(x + 2)² - 5",
+          "3(x - 2)² - 5",
+          "3(x + 2)² + 5",
+          "3(x + 4)² + 7"
+        ],
+        "bonne_reponse": "3(x + 2)² - 5",
+        "niveau": "1ère",
+        "notion": "Mise en facteur et complétion du carré",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1389",
+        "question": "Quelle est la forme canonique de 4x² - 4x + 1 ?",
+        "choix": [
+          "4(x - 1/2)²",
+          "4(x + 1/2)²",
+          "(2x - 1)² + 1",
+          "4(x - 1)² + 1"
+        ],
+        "bonne_reponse": "4(x - 1/2)²",
+        "niveau": "1ère",
+        "notion": "Forme canonique et identité remarquable",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1390",
+        "question": "Quelle est la forme canonique de x² - 4x + 8 ?",
+        "choix": [
+          "(x - 2)² + 4",
+          "(x + 2)² + 4",
+          "(x - 2)² - 4",
+          "(x - 4)² + 8"
+        ],
+        "bonne_reponse": "(x - 2)² + 4",
+        "niveau": "1ère",
+        "notion": "Complétion du carré",
+        "duration": 35
+      }
+    ],
+    "enseignant": "deogratiashounsou@gmail.com",
+    "matiere": "maths"
+  },
+  {
+    "id": "video_premiere_a2b_040",
+    "titre": "Équations du second degré : discriminant, racines et factorisation",
+    "niveau": "1ère",
+    "serie": [
+      "A2",
+      "B"
+    ],
+    "mois": [
+      "Janvier",
+      "Février",
+      "Mars",
+      "Septembre",
+      "Octobre",
+      "Novembre",
+      "Décembre",
+      "Avril",
+      "Mai",
+      "Juin",
+      "Juillet",
+      "Août"
+    ],
+    "videoUrl": "https://www.youtube.com/watch?v=nigP4KkmJ-U",
+    "notions": [
+      "EQUATIONS ET INEQUATIONS DU SECOND DEGRE DANS ℝ (1ère A2-B)"
+    ],
+    "prerequis": [
+      "Calcul littéral",
+      "Développement d'une expression algébrique",
+      "Factorisation d'une expression algébrique",
+      "Identités remarquables",
+      "Résolution d'une équation du premier degré",
+      "Calcul d'un carré",
+      "Racine carrée d'un nombre réel positif",
+      "Manipulation des fractions",
+      "Calcul numérique avec des nombres relatifs",
+      "Forme réduite d'un polynôme du second degré"
+    ],
+    "questions": [
+      {
+        "id": "pa2bq1391",
+        "question": "Soit P(x) = ax² + bx + c, avec a ≠ 0. Quelle est l'expression du discriminant Δ de P ?",
+        "choix": [
+          "b² - 4ac",
+          "b² + 4ac",
+          "a² - 4bc",
+          "4ac - b²"
+        ],
+        "bonne_reponse": "b² - 4ac",
+        "niveau": "1ère",
+        "notion": "Définition du discriminant",
+        "duration": 25
+      },
+      {
+        "id": "pa2bq1392",
+        "question": "Dans le polynôme P(x) = 2x² - 3x + 1, quelles sont les valeurs des coefficients a, b et c ?",
+        "choix": [
+          "a = 2, b = -3, c = 1",
+          "a = -3, b = 2, c = 1",
+          "a = 2, b = 3, c = -1",
+          "a = 1, b = -3, c = 2"
+        ],
+        "bonne_reponse": "a = 2, b = -3, c = 1",
+        "niveau": "1ère",
+        "notion": "Identification des coefficients",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1393",
+        "question": "Quelle condition doit vérifier le coefficient a pour que P(x) = ax² + bx + c soit un polynôme du second degré ?",
+        "choix": [
+          "a = 0",
+          "a ≠ 0",
+          "b ≠ 0 obligatoirement",
+          "c ≠ 0 obligatoirement"
+        ],
+        "bonne_reponse": "a ≠ 0",
+        "niveau": "1ère",
+        "notion": "Définition du polynôme du second degré",
+        "duration": 25
+      },
+      {
+        "id": "pa2bq1394",
+        "question": "Que peut-on affirmer lorsque le discriminant d'un polynôme du second degré est strictement négatif ?",
+        "choix": [
+          "Le polynôme admet deux racines réelles distinctes",
+          "Le polynôme admet une racine double",
+          "Le polynôme n'admet aucune racine réelle",
+          "Le polynôme admet toujours trois racines réelles"
+        ],
+        "bonne_reponse": "Le polynôme n'admet aucune racine réelle",
+        "niveau": "1ère",
+        "notion": "Signe du discriminant et existence des racines",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1395",
+        "question": "Que peut-on affirmer lorsque le discriminant Δ est nul ?",
+        "choix": [
+          "Le polynôme n'admet aucune racine réelle",
+          "Le polynôme admet une racine réelle double",
+          "Le polynôme admet deux racines réelles distinctes",
+          "Le polynôme est nécessairement constant"
+        ],
+        "bonne_reponse": "Le polynôme admet une racine réelle double",
+        "niveau": "1ère",
+        "notion": "Discriminant nul",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1396",
+        "question": "Que peut-on affirmer lorsque le discriminant Δ est strictement positif ?",
+        "choix": [
+          "Le polynôme admet une racine double",
+          "Le polynôme n'admet aucune racine réelle",
+          "Le polynôme admet deux racines réelles distinctes",
+          "Le polynôme admet une seule racine réelle"
+        ],
+        "bonne_reponse": "Le polynôme admet deux racines réelles distinctes",
+        "niveau": "1ère",
+        "notion": "Discriminant positif",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1397",
+        "question": "Quelle est la formule de l'unique racine réelle lorsque Δ = 0 ?",
+        "choix": [
+          "x₀ = -b/(2a)",
+          "x₀ = b/(2a)",
+          "x₀ = -c/b",
+          "x₀ = √Δ/(2a)"
+        ],
+        "bonne_reponse": "x₀ = -b/(2a)",
+        "niveau": "1ère",
+        "notion": "Calcul de la racine double",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1398",
+        "question": "Lorsque Δ > 0, quelles sont les formules des deux racines réelles d'un polynôme du second degré ?",
+        "choix": [
+          "x₁ = (-b + √Δ)/(2a) et x₂ = (-b - √Δ)/(2a)",
+          "x₁ = (b + √Δ)/(2a) et x₂ = (b - √Δ)/(2a)",
+          "x₁ = -b + √Δ et x₂ = -b - √Δ",
+          "x₁ = (-b + Δ)/a et x₂ = (-b - Δ)/a"
+        ],
+        "bonne_reponse": "x₁ = (-b + √Δ)/(2a) et x₂ = (-b - √Δ)/(2a)",
+        "niveau": "1ère",
+        "notion": "Formules des racines",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1399",
+        "question": "Pour résoudre une équation du second degré à l'aide du discriminant, quelle est la première étape ?",
+        "choix": [
+          "Factoriser directement sans calcul",
+          "Identifier a, b et c puis calculer Δ = b² - 4ac",
+          "Calculer uniquement -b/(2a)",
+          "Développer systématiquement trois parenthèses"
+        ],
+        "bonne_reponse": "Identifier a, b et c puis calculer Δ = b² - 4ac",
+        "niveau": "1ère",
+        "notion": "Méthode de résolution par le discriminant",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1400",
+        "question": "Soit P(x) = x² + 3x + 9. Quelle est la valeur de son discriminant ?",
+        "choix": [
+          "-27",
+          "27",
+          "9",
+          "-9"
+        ],
+        "bonne_reponse": "-27",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1401",
+        "question": "Soit P(x) = x² + 3x + 9. Combien P admet-il de racines réelles ?",
+        "choix": [
+          "Deux racines réelles distinctes",
+          "Une racine réelle double",
+          "Aucune racine réelle",
+          "Une infinité de racines réelles"
+        ],
+        "bonne_reponse": "Aucune racine réelle",
+        "niveau": "1ère",
+        "notion": "Application du discriminant",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1402",
+        "question": "Soit P(x) = x² + 2x. Quelle est sa forme factorisée ?",
+        "choix": [
+          "x(x + 2)",
+          "x(x - 2)",
+          "(x + 1)²",
+          "(x + 2)²"
+        ],
+        "bonne_reponse": "x(x + 2)",
+        "niveau": "1ère",
+        "notion": "Factorisation par mise en évidence",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1403",
+        "question": "Quelles sont les racines de l'équation x² + 2x = 0 ?",
+        "choix": [
+          "x = 0 et x = -2",
+          "x = 0 et x = 2",
+          "x = -1 et x = 1",
+          "x = -2 et x = 2"
+        ],
+        "bonne_reponse": "x = 0 et x = -2",
+        "niveau": "1ère",
+        "notion": "Résolution d'une équation factorisée",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1404",
+        "question": "Soit P(x) = x² - 4x - 5. Quelle est la valeur de son discriminant ?",
+        "choix": [
+          "16",
+          "36",
+          "-4",
+          "20"
+        ],
+        "bonne_reponse": "36",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1405",
+        "question": "Quelles sont les racines de l'équation x² - 4x - 5 = 0 ?",
+        "choix": [
+          "x = -1 et x = 5",
+          "x = 1 et x = -5",
+          "x = -2 et x = 2",
+          "x = 0 et x = 4"
+        ],
+        "bonne_reponse": "x = -1 et x = 5",
+        "niveau": "1ère",
+        "notion": "Calcul des racines à l'aide du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1406",
+        "question": "Quelle est la forme factorisée de P(x) = x² - 4x - 5 ?",
+        "choix": [
+          "(x + 1)(x - 5)",
+          "(x - 1)(x + 5)",
+          "(x - 2)(x + 2)",
+          "(x + 1)(x + 5)"
+        ],
+        "bonne_reponse": "(x + 1)(x - 5)",
+        "niveau": "1ère",
+        "notion": "Factorisation à l'aide des racines",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1407",
+        "question": "Soit P(x) = x² + 4x + 4. Quelle est la valeur de son discriminant ?",
+        "choix": [
+          "0",
+          "4",
+          "8",
+          "16"
+        ],
+        "bonne_reponse": "0",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1408",
+        "question": "Quelle est la racine double de l'équation x² + 4x + 4 = 0 ?",
+        "choix": [
+          "x₀ = 2",
+          "x₀ = -2",
+          "x₀ = 4",
+          "x₀ = -4"
+        ],
+        "bonne_reponse": "x₀ = -2",
+        "niveau": "1ère",
+        "notion": "Calcul de la racine double",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1409",
+        "question": "Quelle est la forme factorisée de P(x) = x² + 4x + 4 ?",
+        "choix": [
+          "(x + 2)²",
+          "(x - 2)²",
+          "(x + 4)²",
+          "(x - 4)²"
+        ],
+        "bonne_reponse": "(x + 2)²",
+        "niveau": "1ère",
+        "notion": "Factorisation avec une racine double",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1410",
+        "question": "Soit P(x) = 2x² - 3x + 1. Quelle est la valeur du discriminant ?",
+        "choix": [
+          "1",
+          "5",
+          "9",
+          "-1"
+        ],
+        "bonne_reponse": "1",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1411",
+        "question": "Quelles sont les racines de l'équation 2x² - 3x + 1 = 0 ?",
+        "choix": [
+          "x = 1 et x = 1/2",
+          "x = -1 et x = -1/2",
+          "x = 1 et x = -1/2",
+          "x = 2 et x = 1/3"
+        ],
+        "bonne_reponse": "x = 1 et x = 1/2",
+        "niveau": "1ère",
+        "notion": "Résolution d'une équation du second degré",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1412",
+        "question": "Quelle est la forme factorisée de P(x) = 2x² - 3x + 1 ?",
+        "choix": [
+          "(2x - 1)(x - 1)",
+          "(2x + 1)(x + 1)",
+          "(2x - 1)(x + 1)",
+          "(x - 1)²"
+        ],
+        "bonne_reponse": "(2x - 1)(x - 1)",
+        "niveau": "1ère",
+        "notion": "Factorisation à l'aide des racines",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1413",
+        "question": "Soit P(x) = x² - 5x + 6. Quelle est la valeur du discriminant ?",
+        "choix": [
+          "1",
+          "25",
+          "49",
+          "-1"
+        ],
+        "bonne_reponse": "1",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1414",
+        "question": "Quelles sont les racines de l'équation x² - 5x + 6 = 0 ?",
+        "choix": [
+          "x = 2 et x = 3",
+          "x = -2 et x = -3",
+          "x = 1 et x = 6",
+          "x = -1 et x = 6"
+        ],
+        "bonne_reponse": "x = 2 et x = 3",
+        "niveau": "1ère",
+        "notion": "Calcul des racines",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1415",
+        "question": "Quelle est la forme factorisée de P(x) = x² - 5x + 6 ?",
+        "choix": [
+          "(x - 2)(x - 3)",
+          "(x + 2)(x + 3)",
+          "(x - 1)(x - 6)",
+          "(x + 1)(x - 6)"
+        ],
+        "bonne_reponse": "(x - 2)(x - 3)",
+        "niveau": "1ère",
+        "notion": "Factorisation d'un polynôme du second degré",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1416",
+        "question": "Soit P(x) = x² + 2x - 3. Quelle est la valeur du discriminant ?",
+        "choix": [
+          "16",
+          "4",
+          "-8",
+          "0"
+        ],
+        "bonne_reponse": "16",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1417",
+        "question": "Quelles sont les racines de l'équation x² + 2x - 3 = 0 ?",
+        "choix": [
+          "x = 1 et x = -3",
+          "x = -1 et x = 3",
+          "x = 1 et x = 3",
+          "x = -1 et x = -3"
+        ],
+        "bonne_reponse": "x = 1 et x = -3",
+        "niveau": "1ère",
+        "notion": "Résolution par le discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1418",
+        "question": "Quelle est la forme factorisée de P(x) = x² + 2x - 3 ?",
+        "choix": [
+          "(x - 1)(x + 3)",
+          "(x + 1)(x - 3)",
+          "(x - 1)(x - 3)",
+          "(x + 1)(x + 3)"
+        ],
+        "bonne_reponse": "(x - 1)(x + 3)",
+        "niveau": "1ère",
+        "notion": "Factorisation à l'aide des racines",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1419",
+        "question": "Soit P(x) = x² - 6x + 9. Quelle est la valeur du discriminant ?",
+        "choix": [
+          "0",
+          "9",
+          "36",
+          "-9"
+        ],
+        "bonne_reponse": "0",
+        "niveau": "1ère",
+        "notion": "Discriminant nul",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1420",
+        "question": "Quelle est la forme factorisée de P(x) = x² - 6x + 9 ?",
+        "choix": [
+          "(x - 3)²",
+          "(x + 3)²",
+          "(x - 9)²",
+          "(x + 6)²"
+        ],
+        "bonne_reponse": "(x - 3)²",
+        "niveau": "1ère",
+        "notion": "Factorisation avec une racine double",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1421",
+        "question": "Soit P(x) = 3x² + 6x + 3. Quelle est la valeur du discriminant ?",
+        "choix": [
+          "0",
+          "12",
+          "36",
+          "-12"
+        ],
+        "bonne_reponse": "0",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1422",
+        "question": "Quelle est la forme factorisée de P(x) = 3x² + 6x + 3 ?",
+        "choix": [
+          "3(x + 1)²",
+          "3(x - 1)²",
+          "(3x + 1)²",
+          "3(x + 3)²"
+        ],
+        "bonne_reponse": "3(x + 1)²",
+        "niveau": "1ère",
+        "notion": "Factorisation avec une racine double",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1423",
+        "question": "Soit P(x) = x² - 9. Quelle identité remarquable permet de factoriser P(x) ?",
+        "choix": [
+          "a² - b² = (a - b)(a + b)",
+          "a² + b² = (a + b)²",
+          "(a + b)² = a² + b²",
+          "(a - b)² = a² - b²"
+        ],
+        "bonne_reponse": "a² - b² = (a - b)(a + b)",
+        "niveau": "1ère",
+        "notion": "Identité remarquable et factorisation",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1424",
+        "question": "Quelle est la forme factorisée de P(x) = x² - 9 ?",
+        "choix": [
+          "(x - 3)(x + 3)",
+          "(x - 9)(x + 1)",
+          "(x - 3)²",
+          "(x + 3)²"
+        ],
+        "bonne_reponse": "(x - 3)(x + 3)",
+        "niveau": "1ère",
+        "notion": "Factorisation d'une différence de deux carrés",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1425",
+        "question": "Soit P(x) = -2x² + 4. Quelle est la valeur de son discriminant ?",
+        "choix": [
+          "32",
+          "16",
+          "-32",
+          "8"
+        ],
+        "bonne_reponse": "32",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant avec un coefficient négatif",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1426",
+        "question": "Quelles sont les racines de l'équation -2x² + 4 = 0 ?",
+        "choix": [
+          "x = -√2 et x = √2",
+          "x = -2 et x = 2",
+          "x = 0 et x = 2",
+          "x = -√2 et x = 2"
+        ],
+        "bonne_reponse": "x = -√2 et x = √2",
+        "niveau": "1ère",
+        "notion": "Résolution d'une équation du second degré",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1427",
+        "question": "Quelle est la forme factorisée de P(x) = -2x² + 4 ?",
+        "choix": [
+          "-2(x - √2)(x + √2)",
+          "2(x - √2)(x + √2)",
+          "-2(x - 2)(x + 2)",
+          "-2(x - √2)²"
+        ],
+        "bonne_reponse": "-2(x - √2)(x + √2)",
+        "niveau": "1ère",
+        "notion": "Factorisation à l'aide des racines",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1428",
+        "question": "Soit P(x) = 2x² + x - 3. Quelle est la valeur du discriminant ?",
+        "choix": [
+          "25",
+          "1",
+          "13",
+          "-23"
+        ],
+        "bonne_reponse": "25",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1429",
+        "question": "Quelles sont les racines de l'équation 2x² + x - 3 = 0 ?",
+        "choix": [
+          "x = 1 et x = -3/2",
+          "x = -1 et x = 3/2",
+          "x = 1 et x = 3/2",
+          "x = -1 et x = -3/2"
+        ],
+        "bonne_reponse": "x = 1 et x = -3/2",
+        "niveau": "1ère",
+        "notion": "Calcul des racines",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1430",
+        "question": "Quelle est la forme factorisée de P(x) = 2x² + x - 3 ?",
+        "choix": [
+          "(x - 1)(2x + 3)",
+          "(x + 1)(2x - 3)",
+          "(x - 1)(2x - 3)",
+          "(x + 1)(2x + 3)"
+        ],
+        "bonne_reponse": "(x - 1)(2x + 3)",
+        "niveau": "1ère",
+        "notion": "Factorisation à l'aide des racines",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1431",
+        "question": "Soit P(x) = x² + x + 1. Quelle est la valeur du discriminant ?",
+        "choix": [
+          "-3",
+          "3",
+          "1",
+          "-1"
+        ],
+        "bonne_reponse": "-3",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1432",
+        "question": "Peut-on factoriser P(x) = x² + x + 1 sous la forme (x - x₁)(x - x₂), avec x₁ et x₂ réels ?",
+        "choix": [
+          "Oui, car son discriminant est positif",
+          "Oui, car son discriminant est nul",
+          "Non, car son discriminant est négatif",
+          "Non, car son coefficient dominant est égal à 1"
+        ],
+        "bonne_reponse": "Non, car son discriminant est négatif",
+        "niveau": "1ère",
+        "notion": "Factorisation dans ℝ et signe du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1433",
+        "question": "Soit P(x) = 4x² - 4x + 1. Quelle est la valeur de son discriminant ?",
+        "choix": [
+          "0",
+          "4",
+          "16",
+          "-4"
+        ],
+        "bonne_reponse": "0",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1434",
+        "question": "Quelle est la forme factorisée de P(x) = 4x² - 4x + 1 ?",
+        "choix": [
+          "(2x - 1)²",
+          "(2x + 1)²",
+          "(4x - 1)²",
+          "4(x - 1)²"
+        ],
+        "bonne_reponse": "(2x - 1)²",
+        "niveau": "1ère",
+        "notion": "Factorisation avec une racine double",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1435",
+        "question": "Soit P(x) = x² - 2x - 8. Quelle est la valeur du discriminant ?",
+        "choix": [
+          "36",
+          "4",
+          "16",
+          "-28"
+        ],
+        "bonne_reponse": "36",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1436",
+        "question": "Quelles sont les racines de l'équation x² - 2x - 8 = 0 ?",
+        "choix": [
+          "x = -2 et x = 4",
+          "x = 2 et x = -4",
+          "x = -2 et x = -4",
+          "x = 2 et x = 4"
+        ],
+        "bonne_reponse": "x = -2 et x = 4",
+        "niveau": "1ère",
+        "notion": "Résolution d'une équation du second degré",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1437",
+        "question": "Quelle est la forme factorisée de P(x) = x² - 2x - 8 ?",
+        "choix": [
+          "(x + 2)(x - 4)",
+          "(x - 2)(x + 4)",
+          "(x - 2)(x - 4)",
+          "(x + 2)(x + 4)"
+        ],
+        "bonne_reponse": "(x + 2)(x - 4)",
+        "niveau": "1ère",
+        "notion": "Factorisation à l'aide des racines",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1438",
+        "question": "Soit P(x) = 3x² - 12x + 12. Quelle est la valeur de son discriminant ?",
+        "choix": [
+          "0",
+          "144",
+          "24",
+          "-12"
+        ],
+        "bonne_reponse": "0",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1439",
+        "question": "Quelle est la forme factorisée de P(x) = 3x² - 12x + 12 ?",
+        "choix": [
+          "3(x - 2)²",
+          "3(x + 2)²",
+          "(3x - 2)²",
+          "3(x - 4)²"
+        ],
+        "bonne_reponse": "3(x - 2)²",
+        "niveau": "1ère",
+        "notion": "Factorisation avec une racine double",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1440",
+        "question": "Soit P(x) = -x² + 4x + 5. Quelle est la valeur du discriminant ?",
+        "choix": [
+          "36",
+          "16",
+          "-4",
+          "4"
+        ],
+        "bonne_reponse": "36",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant avec un coefficient négatif",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1441",
+        "question": "Quelles sont les racines de l'équation -x² + 4x + 5 = 0 ?",
+        "choix": [
+          "x = -1 et x = 5",
+          "x = 1 et x = -5",
+          "x = -1 et x = -5",
+          "x = 1 et x = 5"
+        ],
+        "bonne_reponse": "x = -1 et x = 5",
+        "niveau": "1ère",
+        "notion": "Résolution d'une équation du second degré",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1442",
+        "question": "Quelle est la forme factorisée de P(x) = -x² + 4x + 5 ?",
+        "choix": [
+          "-(x + 1)(x - 5)",
+          "-(x - 1)(x + 5)",
+          "(x + 1)(x - 5)",
+          "-(x + 1)(x + 5)"
+        ],
+        "bonne_reponse": "-(x + 1)(x - 5)",
+        "niveau": "1ère",
+        "notion": "Factorisation avec un coefficient dominant négatif",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1443",
+        "question": "Soit P(x) = x² - 10x + 25. Quelle est sa forme factorisée ?",
+        "choix": [
+          "(x - 5)²",
+          "(x + 5)²",
+          "(x - 25)²",
+          "(x - 10)(x + 25)"
+        ],
+        "bonne_reponse": "(x - 5)²",
+        "niveau": "1ère",
+        "notion": "Identité remarquable et racine double",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1444",
+        "question": "Soit P(x) = x² - 7x + 12. Quelle est la forme factorisée de P ?",
+        "choix": [
+          "(x - 3)(x - 4)",
+          "(x + 3)(x + 4)",
+          "(x - 2)(x - 6)",
+          "(x + 3)(x - 4)"
+        ],
+        "bonne_reponse": "(x - 3)(x - 4)",
+        "niveau": "1ère",
+        "notion": "Factorisation d'un polynôme du second degré",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1445",
+        "question": "Soit P(x) = 2x² + 4x + 5. Quelle est la valeur du discriminant ?",
+        "choix": [
+          "-24",
+          "24",
+          "-4",
+          "16"
+        ],
+        "bonne_reponse": "-24",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1446",
+        "question": "Dans ℝ, combien de solutions l'équation 2x² + 4x + 5 = 0 possède-t-elle ?",
+        "choix": [
+          "Deux solutions distinctes",
+          "Une solution double",
+          "Aucune solution réelle",
+          "Une infinité de solutions"
+        ],
+        "bonne_reponse": "Aucune solution réelle",
+        "niveau": "1ère",
+        "notion": "Nombre de solutions selon le discriminant",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1447",
+        "question": "Lorsque Δ > 0 et que x₁ et x₂ sont les deux racines de P(x) = ax² + bx + c, quelle est la factorisation de P(x) ?",
+        "choix": [
+          "P(x) = a(x - x₁)(x - x₂)",
+          "P(x) = a(x + x₁)(x + x₂)",
+          "P(x) = (x - x₁)²",
+          "P(x) = a(x - x₁ - x₂)"
+        ],
+        "bonne_reponse": "P(x) = a(x - x₁)(x - x₂)",
+        "niveau": "1ère",
+        "notion": "Formule générale de factorisation",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1448",
+        "question": "Lorsque Δ = 0 et que x₀ est la racine double de P(x) = ax² + bx + c, quelle est la factorisation de P(x) ?",
+        "choix": [
+          "P(x) = a(x - x₀)²",
+          "P(x) = a(x + x₀)²",
+          "P(x) = a(x - x₀)",
+          "P(x) = a(x - x₀)(x + x₀)"
+        ],
+        "bonne_reponse": "P(x) = a(x - x₀)²",
+        "niveau": "1ère",
+        "notion": "Formule de factorisation avec une racine double",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1449",
+        "question": "Soit P(x) = ax² + bx + c, avec a ≠ 0. Si Δ < 0, peut-on factoriser P dans ℝ sous la forme a(x - x₁)(x - x₂), avec x₁ et x₂ réels ?",
+        "choix": [
+          "Oui, dans tous les cas",
+          "Oui, car Δ est négatif",
+          "Non, car P n'admet aucune racine réelle",
+          "Oui, avec x₁ = x₂"
+        ],
+        "bonne_reponse": "Non, car P n'admet aucune racine réelle",
+        "niveau": "1ère",
+        "notion": "Limites de la factorisation dans ℝ",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1450",
+        "question": "On considère P(x) = x² + 3x + 9. Quelle conclusion permet de tirer le discriminant Δ = -27 ?",
+        "choix": [
+          "P admet deux racines réelles distinctes",
+          "P admet une racine double",
+          "P n'admet aucune racine réelle et ne se factorise pas en facteurs du premier degré dans ℝ",
+          "P admet la racine x = 3"
+        ],
+        "bonne_reponse": "P n'admet aucune racine réelle et ne se factorise pas en facteurs du premier degré dans ℝ",
+        "niveau": "1ère",
+        "notion": "Synthèse : discriminant et factorisation",
+        "duration": 40
+      }
+    ],
+    "enseignant": "deogratiashounsou@gmail.com",
+    "matiere": "maths"
+  },
+  {
+    "id": "video_premiere_a2b_041",
+    "titre": "Résolution des équations du second degré dans ℝ à l'aide du discriminant",
+    "niveau": "1ère",
+    "serie": [
+      "A2",
+      "B"
+    ],
+    "mois": [
+      "Janvier",
+      "Février",
+      "Mars",
+      "Septembre",
+      "Octobre",
+      "Novembre",
+      "Décembre",
+      "Avril",
+      "Mai",
+      "Juin",
+      "Juillet",
+      "Août"
+    ],
+    "videoUrl": "https://www.youtube.com/watch?v=h18LKUNM1Lg",
+    "notions": [
+      "EQUATIONS ET INEQUATIONS DU SECOND DEGRE DANS ℝ (1ère A2-B)"
+    ],
+    "prerequis": [
+      "Calcul littéral",
+      "Identification des coefficients d'un polynôme du second degré",
+      "Calcul numérique avec des nombres relatifs",
+      "Calcul d'un carré",
+      "Racine carrée d'un nombre réel positif",
+      "Manipulation des fractions",
+      "Résolution d'une équation du premier degré",
+      "Définition du discriminant",
+      "Signe du discriminant et nombre de racines réelles",
+      "Formules de résolution d'une équation du second degré"
+    ],
+    "questions": [
+      {
+        "id": "pa2bq1451",
+        "question": "Quelle est la formule du discriminant d'une équation du second degré ax² + bx + c = 0, avec a ≠ 0 ?",
+        "choix": [
+          "Δ = b² - 4ac",
+          "Δ = b² + 4ac",
+          "Δ = a² - 4bc",
+          "Δ = 4ac - b²"
+        ],
+        "bonne_reponse": "Δ = b² - 4ac",
+        "niveau": "1ère",
+        "notion": "Définition du discriminant",
+        "duration": 25
+      },
+      {
+        "id": "pa2bq1452",
+        "question": "Dans une équation du second degré ax² + bx + c = 0, quelle condition doit vérifier le coefficient a ?",
+        "choix": [
+          "a = 0",
+          "a ≠ 0",
+          "a = 1 obligatoirement",
+          "a > 0 obligatoirement"
+        ],
+        "bonne_reponse": "a ≠ 0",
+        "niveau": "1ère",
+        "notion": "Définition d'une équation du second degré",
+        "duration": 25
+      },
+      {
+        "id": "pa2bq1453",
+        "question": "Dans l'équation x² - 3x + 4 = 0, quelles sont les valeurs des coefficients a, b et c ?",
+        "choix": [
+          "a = 1, b = -3, c = 4",
+          "a = 1, b = 3, c = 4",
+          "a = -3, b = 1, c = 4",
+          "a = 4, b = -3, c = 1"
+        ],
+        "bonne_reponse": "a = 1, b = -3, c = 4",
+        "niveau": "1ère",
+        "notion": "Identification des coefficients",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1454",
+        "question": "Quel est le discriminant de l'équation x² - 3x + 4 = 0 ?",
+        "choix": [
+          "Δ = -7",
+          "Δ = 7",
+          "Δ = 25",
+          "Δ = -25"
+        ],
+        "bonne_reponse": "Δ = -7",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1455",
+        "question": "Combien de solutions réelles possède l'équation x² - 3x + 4 = 0 ?",
+        "choix": [
+          "Deux solutions réelles distinctes",
+          "Une solution réelle double",
+          "Aucune solution réelle",
+          "Une infinité de solutions réelles"
+        ],
+        "bonne_reponse": "Aucune solution réelle",
+        "niveau": "1ère",
+        "notion": "Nombre de solutions selon le signe du discriminant",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1456",
+        "question": "Quel est l'ensemble des solutions dans ℝ de l'équation x² - 3x + 4 = 0 ?",
+        "choix": [
+          "S = {1 ; 4}",
+          "S = {-1 ; -4}",
+          "S = ∅",
+          "S = {3/2}"
+        ],
+        "bonne_reponse": "S = ∅",
+        "niveau": "1ère",
+        "notion": "Ensemble des solutions d'une équation du second degré",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1457",
+        "question": "Si le discriminant d'une équation du second degré est strictement négatif, quelle conclusion peut-on tirer dans ℝ ?",
+        "choix": [
+          "L'équation possède deux racines réelles distinctes",
+          "L'équation possède une racine double",
+          "L'équation ne possède aucune racine réelle",
+          "L'équation possède toujours la racine 0"
+        ],
+        "bonne_reponse": "L'équation ne possède aucune racine réelle",
+        "niveau": "1ère",
+        "notion": "Interprétation d'un discriminant négatif",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1458",
+        "question": "Quelle formule permet de calculer la racine double d'une équation du second degré lorsque Δ = 0 ?",
+        "choix": [
+          "x₀ = -b/(2a)",
+          "x₀ = b/(2a)",
+          "x₀ = -c/b",
+          "x₀ = √Δ/(2a)"
+        ],
+        "bonne_reponse": "x₀ = -b/(2a)",
+        "niveau": "1ère",
+        "notion": "Formule de la racine double",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1459",
+        "question": "Lorsque Δ > 0, combien de solutions réelles distinctes possède une équation du second degré ?",
+        "choix": [
+          "Aucune",
+          "Une",
+          "Deux",
+          "Trois"
+        ],
+        "bonne_reponse": "Deux",
+        "niveau": "1ère",
+        "notion": "Interprétation d'un discriminant positif",
+        "duration": 25
+      },
+      {
+        "id": "pa2bq1460",
+        "question": "Lorsque Δ > 0, quelle formule permet de calculer les solutions d'une équation ax² + bx + c = 0 ?",
+        "choix": [
+          "x₁ = (-b + √Δ)/(2a) et x₂ = (-b - √Δ)/(2a)",
+          "x₁ = (b + √Δ)/(2a) et x₂ = (b - √Δ)/(2a)",
+          "x₁ = -b + √Δ et x₂ = -b - √Δ",
+          "x₁ = (-b + Δ)/a et x₂ = (-b - Δ)/a"
+        ],
+        "bonne_reponse": "x₁ = (-b + √Δ)/(2a) et x₂ = (-b - √Δ)/(2a)",
+        "niveau": "1ère",
+        "notion": "Formules de résolution",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1461",
+        "question": "Dans l'équation 3x² - 2x + 48 = 0, quelles sont les valeurs des coefficients a, b et c ?",
+        "choix": [
+          "a = 3, b = -2, c = 48",
+          "a = 3, b = 2, c = 48",
+          "a = -2, b = 3, c = 48",
+          "a = 48, b = -2, c = 3"
+        ],
+        "bonne_reponse": "a = 3, b = -2, c = 48",
+        "niveau": "1ère",
+        "notion": "Identification des coefficients",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1462",
+        "question": "Quel est le discriminant de l'équation 3x² - 2x + 48 = 0 ?",
+        "choix": [
+          "Δ = -572",
+          "Δ = 572",
+          "Δ = 580",
+          "Δ = -580"
+        ],
+        "bonne_reponse": "Δ = -572",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1463",
+        "question": "Combien de solutions réelles possède l'équation 3x² - 2x + 48 = 0 ?",
+        "choix": [
+          "Deux solutions réelles distinctes",
+          "Une solution réelle double",
+          "Aucune solution réelle",
+          "Une infinité de solutions"
+        ],
+        "bonne_reponse": "Aucune solution réelle",
+        "niveau": "1ère",
+        "notion": "Nombre de solutions selon le signe du discriminant",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1464",
+        "question": "Quel est l'ensemble des solutions dans ℝ de l'équation 3x² - 2x + 48 = 0 ?",
+        "choix": [
+          "S = {0 ; 2/3}",
+          "S = {-2 ; 3}",
+          "S = ∅",
+          "S = {1/3}"
+        ],
+        "bonne_reponse": "S = ∅",
+        "niveau": "1ère",
+        "notion": "Ensemble des solutions",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1465",
+        "question": "Dans l'équation 3x² - x - 4 = 0, quelles sont les valeurs des coefficients a, b et c ?",
+        "choix": [
+          "a = 3, b = -1, c = -4",
+          "a = 3, b = 1, c = -4",
+          "a = -1, b = 3, c = -4",
+          "a = 3, b = -4, c = -1"
+        ],
+        "bonne_reponse": "a = 3, b = -1, c = -4",
+        "niveau": "1ère",
+        "notion": "Identification des coefficients",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1466",
+        "question": "Quel est le discriminant de l'équation 3x² - x - 4 = 0 ?",
+        "choix": [
+          "Δ = 49",
+          "Δ = 25",
+          "Δ = -47",
+          "Δ = 17"
+        ],
+        "bonne_reponse": "Δ = 49",
+        "niveau": "1ère",
+        "notion": "Calcul du discriminant",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1467",
+        "question": "Combien de solutions réelles distinctes possède l'équation 3x² - x - 4 = 0 ?",
+        "choix": [
+          "Aucune",
+          "Une",
+          "Deux",
+          "Trois"
+        ],
+        "bonne_reponse": "Deux",
+        "niveau": "1ère",
+        "notion": "Nombre de solutions selon le discriminant",
+        "duration": 25
+      },
+      {
+        "id": "pa2bq1468",
+        "question": "Quelle est la valeur de la racine carrée du discriminant de l'équation 3x² - x - 4 = 0 ?",
+        "choix": [
+          "7",
+          "49",
+          "14",
+          "√47"
+        ],
+        "bonne_reponse": "7",
+        "niveau": "1ère",
+        "notion": "Calcul de la racine carrée du discriminant",
+        "duration": 25
+      },
+      {
+        "id": "pa2bq1469",
+        "question": "Quelles sont les solutions de l'équation 3x² - x - 4 = 0 ?",
+        "choix": [
+          "x₁ = 4/3 et x₂ = -1",
+          "x₁ = -4/3 et x₂ = 1",
+          "x₁ = 1/3 et x₂ = -4",
+          "x₁ = 2 et x₂ = -2"
+        ],
+        "bonne_reponse": "x₁ = 4/3 et x₂ = -1",
+        "niveau": "1ère",
+        "notion": "Calcul des solutions",
+        "duration": 40
+      },
+      {
+        "id": "pa2bq1470",
+        "question": "Quel est l'ensemble des solutions dans ℝ de l'équation 3x² - x - 4 = 0 ?",
+        "choix": [
+          "S = {-1 ; 4/3}",
+          "S = {1 ; -4/3}",
+          "S = {-1/3 ; 4}",
+          "S = {-2 ; 2}"
+        ],
+        "bonne_reponse": "S = {-1 ; 4/3}",
+        "niveau": "1ère",
+        "notion": "Écriture de l'ensemble des solutions",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1471",
+        "question": "Pour résoudre une équation du second degré à l'aide du discriminant, quelle est la première étape de calcul ?",
+        "choix": [
+          "Calculer directement les racines",
+          "Identifier les coefficients a, b et c",
+          "Diviser systématiquement l'équation par x",
+          "Remplacer x par zéro"
+        ],
+        "bonne_reponse": "Identifier les coefficients a, b et c",
+        "niveau": "1ère",
+        "notion": "Méthode de résolution",
+        "duration": 25
+      },
+      {
+        "id": "pa2bq1472",
+        "question": "Après avoir identifié les coefficients d'une équation du second degré, quelle opération effectue-t-on pour appliquer la méthode du discriminant ?",
+        "choix": [
+          "On calcule Δ = b² - 4ac",
+          "On calcule Δ = b² + 4ac",
+          "On calcule Δ = a + b + c",
+          "On calcule Δ = 2a + b"
+        ],
+        "bonne_reponse": "On calcule Δ = b² - 4ac",
+        "niveau": "1ère",
+        "notion": "Étapes de résolution",
+        "duration": 25
+      },
+      {
+        "id": "pa2bq1473",
+        "question": "Pourquoi ne peut-on pas utiliser les formules faisant intervenir √Δ dans ℝ lorsque Δ < 0 ?",
+        "choix": [
+          "Parce que le coefficient a est toujours nul",
+          "Parce que la racine carrée d'un nombre négatif n'est pas un réel",
+          "Parce que b doit être positif",
+          "Parce que c doit être négatif"
+        ],
+        "bonne_reponse": "Parce que la racine carrée d'un nombre négatif n'est pas un réel",
+        "niveau": "1ère",
+        "notion": "Conditions d'application des formules des racines",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1474",
+        "question": "Pour l'équation 3x² - x - 4 = 0, quelle valeur obtient-on pour le numérateur -b + √Δ de la formule de la première racine ?",
+        "choix": [
+          "8",
+          "6",
+          "7",
+          "-6"
+        ],
+        "bonne_reponse": "8",
+        "niveau": "1ère",
+        "notion": "Application de la formule des racines",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1475",
+        "question": "Pour l'équation 3x² - x - 4 = 0, quel est le dénominateur commun des formules des deux racines ?",
+        "choix": [
+          "3",
+          "6",
+          "2",
+          "9"
+        ],
+        "bonne_reponse": "6",
+        "niveau": "1ère",
+        "notion": "Application de la formule des racines",
+        "duration": 25
+      },
+      {
+        "id": "pa2bq1476",
+        "question": "Pour l'équation 3x² - x - 4 = 0, quelle valeur obtient-on pour le numérateur -b - √Δ de la formule de la deuxième racine ?",
+        "choix": [
+          "-6",
+          "6",
+          "-8",
+          "8"
+        ],
+        "bonne_reponse": "-6",
+        "niveau": "1ère",
+        "notion": "Application de la formule des racines",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1477",
+        "question": "Quelle est la solution de l'équation 3x² - x - 4 = 0 obtenue avec x = (-1 - 7)/6 ?",
+        "choix": [
+          "-4/3",
+          "-1",
+          "4/3",
+          "1"
+        ],
+        "bonne_reponse": "-4/3",
+        "niveau": "1ère",
+        "notion": "Simplification d'une fraction",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1478",
+        "question": "Quelle est la solution de l'équation 3x² - x - 4 = 0 obtenue avec x = (1 + 7)/6 ?",
+        "choix": [
+          "4/3",
+          "-1",
+          "8/3",
+          "1/3"
+        ],
+        "bonne_reponse": "4/3",
+        "niveau": "1ère",
+        "notion": "Simplification d'une fraction",
+        "duration": 30
+      },
+      {
+        "id": "pa2bq1479",
+        "question": "Parmi les trois équations suivantes, laquelle possède deux solutions réelles distinctes ?",
+        "choix": [
+          "x² - 3x + 4 = 0",
+          "3x² - 2x + 48 = 0",
+          "3x² - x - 4 = 0",
+          "Aucune des trois"
+        ],
+        "bonne_reponse": "3x² - x - 4 = 0",
+        "niveau": "1ère",
+        "notion": "Comparaison des discriminants",
+        "duration": 35
+      },
+      {
+        "id": "pa2bq1480",
+        "question": "Parmi les trois équations étudiées, lesquelles n'admettent aucune solution réelle ?",
+        "choix": [
+          "Uniquement x² - 3x + 4 = 0",
+          "Uniquement 3x² - 2x + 48 = 0",
+          "x² - 3x + 4 = 0 et 3x² - 2x + 48 = 0",
+          "Les trois équations"
+        ],
+        "bonne_reponse": "x² - 3x + 4 = 0 et 3x² - 2x + 48 = 0",
+        "niveau": "1ère",
+        "notion": "Synthèse sur le signe du discriminant",
+        "duration": 40
+      }
+    ],
+    "enseignant": "deogratiashounsou@gmail.com",
+    "matiere": "maths"
+  },
+  {
+    "id": "video_premiere_a2b_042",
+    "titre": "Division euclidienne des polynômes : quotient, reste et résolution d'une équation du troisième degré",
+    "niveau": "1ère",
+    "serie": [
+      "A2",
+      "B"
+    ],
+    "mois": [
+      "Janvier",
+      "Février",
+      "Mars",
+      "Septembre",
+      "Octobre",
+      "Novembre",
+      "Décembre",
+      "Avril",
+      "Mai",
+      "Juin",
+      "Juillet",
+      "Août"
+    ],
+    "videoUrl": "https://www.youtube.com/watch?v=aT9czHsD2Tc",
+    "notions": "POLYNÔMES : DIVISION EUCLIDIENNE, RACINES ET RÉSOLUTION D'ÉQUATIONS (1ère A2-B)",
+    "prerequis": [
+      "Calcul littéral",
+      "Développement et réduction d'expressions algébriques",
+      "Identités remarquables",
+      "Équations du second degré",
+      "Calcul de la valeur d'un polynôme en un nombre réel"
+    ],
+    "questions": [
+      {
+        "id": "pa2bq1481",
+        "question": "La division euclidienne des polynômes permet d'écrire un polynôme P sous quelle forme ?",
+        "choix": [
+          "P(x) = D(x) + Q(x)",
+          "P(x) = D(x)Q(x) + R(x)",
+          "P(x) = D(x) - R(x)",
+          "P(x) = Q(x) - D(x)"
+        ],
+        "bonne_reponse": "P(x) = D(x)Q(x) + R(x)",
+        "niveau": "Facile",
+        "notion": "Division euclidienne des polynômes",
+        "duration": 60
+      },
+      {
+        "id": "pa2bq1482",
+        "question": "Dans l'égalité P(x) = D(x)Q(x) + R(x), comment appelle-t-on Q(x) ?",
+        "choix": [
+          "Le diviseur",
+          "Le dividende",
+          "Le quotient",
+          "Le reste"
+        ],
+        "bonne_reponse": "Le quotient",
+        "niveau": "Facile",
+        "notion": "Vocabulaire de la division euclidienne",
+        "duration": 45
+      },
+      {
+        "id": "pa2bq1483",
+        "question": "Dans l'égalité P(x) = D(x)Q(x) + R(x), comment appelle-t-on R(x) ?",
+        "choix": [
+          "Le quotient",
+          "Le reste",
+          "Le diviseur",
+          "Le coefficient dominant"
+        ],
+        "bonne_reponse": "Le reste",
+        "niveau": "Facile",
+        "notion": "Vocabulaire de la division euclidienne",
+        "duration": 45
+      },
+      {
+        "id": "pa2bq1484",
+        "question": "Lorsqu'on divise un polynôme P par un polynôme non nul D, quel est le degré du reste R lorsque R n'est pas nul ?",
+        "choix": [
+          "Il est toujours égal au degré de P",
+          "Il est supérieur au degré de D",
+          "Il est strictement inférieur au degré de D",
+          "Il est toujours égal à zéro"
+        ],
+        "bonne_reponse": "Il est strictement inférieur au degré de D",
+        "niveau": "Moyen",
+        "notion": "Propriété du reste dans la division euclidienne",
+        "duration": 60
+      },
+      {
+        "id": "pa2bq1485",
+        "question": "Quel est le degré du polynôme P(x) = x³ - x² + x + 3 ?",
+        "choix": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "bonne_reponse": "3",
+        "niveau": "Facile",
+        "notion": "Degré d'un polynôme",
+        "duration": 45
+      },
+      {
+        "id": "pa2bq1486",
+        "question": "On considère P(x) = x³ - x² + x + 3. Quelle est la valeur de P(-1) ?",
+        "choix": [
+          "0",
+          "2",
+          "-2",
+          "4"
+        ],
+        "bonne_reponse": "0",
+        "niveau": "Moyen",
+        "notion": "Calcul de l'image d'un réel par un polynôme",
+        "duration": 60
+      },
+      {
+        "id": "pa2bq1487",
+        "question": "Pourquoi le nombre -1 est-il une racine du polynôme P(x) = x³ - x² + x + 3 ?",
+        "choix": [
+          "Parce que P(1) = 0",
+          "Parce que P(-1) = 0",
+          "Parce que le degré de P est 3",
+          "Parce que le terme constant est égal à 3"
+        ],
+        "bonne_reponse": "Parce que P(-1) = 0",
+        "niveau": "Facile",
+        "notion": "Racine d'un polynôme",
+        "duration": 60
+      },
+      {
+        "id": "pa2bq1488",
+        "question": "Si -1 est une racine de P(x), par quel polynôme du premier degré P(x) est-il divisible ?",
+        "choix": [
+          "x - 1",
+          "x + 1",
+          "x - 2",
+          "x + 2"
+        ],
+        "bonne_reponse": "x + 1",
+        "niveau": "Moyen",
+        "notion": "Facteur associé à une racine d'un polynôme",
+        "duration": 60
+      },
+      {
+        "id": "pa2bq1489",
+        "question": "Puisque -1 est une racine de P(x) = x³ - x² + x + 3, quelle factorisation peut-on rechercher ?",
+        "choix": [
+          "P(x) = (x - 1)Q(x)",
+          "P(x) = (x + 1)Q(x)",
+          "P(x) = (x² + 1)Q(x)",
+          "P(x) = (x + 3)Q(x)"
+        ],
+        "bonne_reponse": "P(x) = (x + 1)Q(x)",
+        "niveau": "Moyen",
+        "notion": "Factorisation d'un polynôme à partir d'une racine",
+        "duration": 60
+      },
+      {
+        "id": "pa2bq1490",
+        "question": "Lorsqu'on divise x³ - x² + x + 3 par x + 1, quel est le quotient ?",
+        "choix": [
+          "x² - 2x + 3",
+          "x² + 2x + 3",
+          "x² - 2x - 3",
+          "x² + x + 3"
+        ],
+        "bonne_reponse": "x² - 2x + 3",
+        "niveau": "Difficile",
+        "notion": "Division euclidienne des polynômes",
+        "duration": 90
+      },
+      {
+        "id": "pa2bq1491",
+        "question": "Quelle égalité traduit la division de P(x) = x³ - x² + x + 3 par x + 1 ?",
+        "choix": [
+          "P(x) = (x + 1)(x² - 2x + 3)",
+          "P(x) = (x + 1)(x² + 2x + 3)",
+          "P(x) = (x - 1)(x² - 2x + 3)",
+          "P(x) = (x + 1)(x² - x + 3)"
+        ],
+        "bonne_reponse": "P(x) = (x + 1)(x² - 2x + 3)",
+        "niveau": "Difficile",
+        "notion": "Écriture factorisée d'un polynôme",
+        "duration": 90
+      },
+      {
+        "id": "pa2bq1492",
+        "question": "Quel est le discriminant du trinôme x² - 2x + 3 ?",
+        "choix": [
+          "4",
+          "-8",
+          "8",
+          "-4"
+        ],
+        "bonne_reponse": "-8",
+        "niveau": "Moyen",
+        "notion": "Discriminant d'un trinôme du second degré",
+        "duration": 60
+      },
+      {
+        "id": "pa2bq1493",
+        "question": "Pourquoi l'équation x² - 2x + 3 = 0 n'admet-elle aucune solution réelle ?",
+        "choix": [
+          "Parce que son discriminant est strictement négatif",
+          "Parce que son discriminant est nul",
+          "Parce que son discriminant est strictement positif",
+          "Parce que son coefficient dominant est nul"
+        ],
+        "bonne_reponse": "Parce que son discriminant est strictement négatif",
+        "niveau": "Moyen",
+        "notion": "Résolution d'une équation du second degré",
+        "duration": 60
+      },
+      {
+        "id": "pa2bq1494",
+        "question": "On sait que P(x) = (x + 1)(x² - 2x + 3). Quelle est l'équation équivalente à P(x) = 0 ?",
+        "choix": [
+          "(x + 1)(x² - 2x + 3) = 0",
+          "x + 1 = x² - 2x + 3",
+          "x + 1 + x² - 2x + 3 = 0",
+          "(x + 1) + (x² - 2x + 3) = 1"
+        ],
+        "bonne_reponse": "(x + 1)(x² - 2x + 3) = 0",
+        "niveau": "Facile",
+        "notion": "Résolution d'une équation produit nul",
+        "duration": 60
+      },
+      {
+        "id": "pa2bq1495",
+        "question": "Si (x + 1)(x² - 2x + 3) = 0 et si x² - 2x + 3 n'a aucune racine réelle, quelle est la seule solution réelle ?",
+        "choix": [
+          "x = 1",
+          "x = -1",
+          "x = 0",
+          "x = 3"
+        ],
+        "bonne_reponse": "x = -1",
+        "niveau": "Difficile",
+        "notion": "Résolution d'une équation produit nul",
+        "duration": 90
+      },
+      {
+        "id": "pa2bq1496",
+        "question": "Quel est l'ensemble des solutions réelles de x³ - x² + x + 3 = 0 ?",
+        "choix": [
+          "{-1}",
+          "{1}",
+          "{-1 ; 1}",
+          "ℝ"
+        ],
+        "bonne_reponse": "{-1}",
+        "niveau": "Difficile",
+        "notion": "Résolution d'une équation polynomiale du troisième degré",
+        "duration": 90
+      },
+      {
+        "id": "pa2bq1497",
+        "question": "Dans la division de x³ par x, quel est le quotient ?",
+        "choix": [
+          "x",
+          "x²",
+          "x³",
+          "1"
+        ],
+        "bonne_reponse": "x²",
+        "niveau": "Facile",
+        "notion": "Division de monômes",
+        "duration": 45
+      },
+      {
+        "id": "pa2bq1498",
+        "question": "Quel est le quotient de 6x³ par 2x ?",
+        "choix": [
+          "3x²",
+          "4x²",
+          "3x³",
+          "12x²"
+        ],
+        "bonne_reponse": "3x²",
+        "niveau": "Facile",
+        "notion": "Division de monômes",
+        "duration": 45
+      },
+      {
+        "id": "pa2bq1499",
+        "question": "Dans la division de x³ - x² + x + 3 par x + 1, quel terme du quotient obtient-on en premier ?",
+        "choix": [
+          "x²",
+          "-2x",
+          "3",
+          "-1"
+        ],
+        "bonne_reponse": "x²",
+        "niveau": "Moyen",
+        "notion": "Étapes de la division euclidienne des polynômes",
+        "duration": 60
+      },
+      {
+        "id": "pa2bq1500",
+        "question": "Quel produit doit-on soustraire à x³ - x² + x + 3 après avoir obtenu le premier terme x² du quotient lors de la division par x + 1 ?",
+        "choix": [
+          "x³ + x²",
+          "x³ - x²",
+          "x² + x",
+          "x³ + 1"
+        ],
+        "bonne_reponse": "x³ + x²",
+        "niveau": "Difficile",
+        "notion": "Étapes de la division euclidienne des polynômes",
+        "duration": 90
+      },
+      {
+        "id": "pa2bq1501",
+        "question": "Après la première soustraction dans la division de x³ - x² + x + 3 par x + 1, quel polynôme obtient-on ?",
+        "choix": [
+          "-2x² + x + 3",
+          "2x² + x + 3",
+          "-2x² - x + 3",
+          "x² + x + 3"
+        ],
+        "bonne_reponse": "-2x² + x + 3",
+        "niveau": "Difficile",
+        "notion": "Étapes de la division euclidienne des polynômes",
+        "duration": 90
+      },
+      {
+        "id": "pa2bq1502",
+        "question": "Quel terme du quotient faut-il choisir pour éliminer le terme -2x² dans le reste intermédiaire -2x² + x + 3 lors de la division par x + 1 ?",
+        "choix": [
+          "-2x",
+          "2x",
+          "-2",
+          "2"
+        ],
+        "bonne_reponse": "-2x",
+        "niveau": "Difficile",
+        "notion": "Étapes de la division euclidienne des polynômes",
+        "duration": 90
+      },
+      {
+        "id": "pa2bq1503",
+        "question": "Quel produit obtient-on en multipliant -2x par x + 1 ?",
+        "choix": [
+          "-2x² - 2x",
+          "-2x² + 2x",
+          "2x² - 2x",
+          "-2x - 2"
+        ],
+        "bonne_reponse": "-2x² - 2x",
+        "niveau": "Moyen",
+        "notion": "Développement d'un produit de polynômes",
+        "duration": 60
+      },
+      {
+        "id": "pa2bq1504",
+        "question": "Après avoir soustrait le produit -2x² - 2x du reste intermédiaire -2x² + x + 3, quel polynôme obtient-on ?",
+        "choix": [
+          "3x + 3",
+          "-x + 3",
+          "3x - 3",
+          "x + 3"
+        ],
+        "bonne_reponse": "3x + 3",
+        "niveau": "Difficile",
+        "notion": "Étapes de la division euclidienne des polynômes",
+        "duration": 90
+      },
+      {
+        "id": "pa2bq1505",
+        "question": "Quel dernier terme faut-il ajouter au quotient pour éliminer le reste intermédiaire 3x + 3 lors de la division par x + 1 ?",
+        "choix": [
+          "3",
+          "-3",
+          "3x",
+          "-3x"
+        ],
+        "bonne_reponse": "3",
+        "niveau": "Moyen",
+        "notion": "Étapes de la division euclidienne des polynômes",
+        "duration": 60
+      },
+      {
+        "id": "pa2bq1506",
+        "question": "Quel est le reste de la division de x³ - x² + x + 3 par x + 1 ?",
+        "choix": [
+          "0",
+          "1",
+          "-1",
+          "3"
+        ],
+        "bonne_reponse": "0",
+        "niveau": "Facile",
+        "notion": "Reste de la division euclidienne",
+        "duration": 45
+      },
+      {
+        "id": "pa2bq1507",
+        "question": "Quelle relation existe entre le reste de la division de P(x) par x + 1 et la valeur P(-1) ?",
+        "choix": [
+          "Le reste est égal à P(1)",
+          "Le reste est égal à P(-1)",
+          "Le reste est toujours égal à 1",
+          "Le reste est égal au degré de P"
+        ],
+        "bonne_reponse": "Le reste est égal à P(-1)",
+        "niveau": "Difficile",
+        "notion": "Théorème du reste",
+        "duration": 90
+      },
+      {
+        "id": "pa2bq1508",
+        "question": "Si la division d'un polynôme P(x) par x - a donne un reste nul, que peut-on conclure ?",
+        "choix": [
+          "P(a) = 0 et a est une racine de P",
+          "P(a) = 1",
+          "P(x) est nécessairement de degré 1",
+          "P(x) n'a aucune racine"
+        ],
+        "bonne_reponse": "P(a) = 0 et a est une racine de P",
+        "niveau": "Moyen",
+        "notion": "Théorème du reste et racines d'un polynôme",
+        "duration": 60
+      },
+      {
+        "id": "pa2bq1509",
+        "question": "On divise x³ + 2x² - x - 2 par x + 2. Quel est le reste ?",
+        "choix": [
+          "0",
+          "2",
+          "-2",
+          "4"
+        ],
+        "bonne_reponse": "0",
+        "niveau": "Moyen",
+        "notion": "Calcul du reste d'une division polynomiale",
+        "duration": 60
+      },
+      {
+        "id": "pa2bq1510",
+        "question": "Quel est le quotient de la division de x³ + 2x² - x - 2 par x + 2 ?",
+        "choix": [
+          "x² - 1",
+          "x² + 1",
+          "x² + 2x - 1",
+          "x² - 2"
+        ],
+        "bonne_reponse": "x² - 1",
+        "niveau": "Difficile",
+        "notion": "Division euclidienne des polynômes",
+        "duration": 90
       }
     ],
     "enseignant": "deogratiashounsou@gmail.com",
@@ -55560,7 +57862,8 @@
           "Oui, pour t = 1 et s = 0",
           "Oui, pour t = 0 et s = 1",
           "Non, car les deux premières équations sont incompatibles",
-          "Non, car le point a une abscisse égale à 1"
+          "Non, car le point a une abscisse égale à 1",
+          "Oui, pour t = 0.5 et s = 0.5"
         ],
         "bonne_reponse": "Oui, pour t = 0.5 et s = 0.5",
         "niveau": "Terminale",
@@ -60337,7 +62640,8 @@
           "12",
           "12,4",
           "13",
-          "13,2"
+          "13,2",
+          "12,6"
         ],
         "bonne_reponse": "12,6",
         "niveau": "Terminale",
@@ -61084,600 +63388,6 @@
         "niveau": "Terminale",
         "notion": "Intégrale(Terminale)",
         "duration": 25
-      }
-    ],
-    "enseignant": "deogratiashounsou@gmail.com",
-    "matiere": "maths"
-  },
-  {
-    "id": "video_2nde_ab_001",
-    "titre": "Nombres réels, intervalles et valeur absolue",
-    "niveau": "2nde",
-    "serie": [
-      "A1",
-      "A2",
-      "B"
-    ],
-    "mois": [
-      "Septembre",
-      "Octobre",
-      "Novembre"
-    ],
-    "videoUrl": "",
-    "notions": [
-      "Nombres réels(2nde)",
-      "Intervalles(2nde)",
-      "Valeur absolue(2nde)"
-    ],
-    "prerequis": [
-      "Nombres décimaux relatifs(4e)",
-      "Nombres rationnels(4e)",
-      "Nombres relatifs(5e)",
-      "Fractions(5e)",
-      "Nombres décimaux(6e)"
-    ],
-    "questions": [
-      {
-        "id": "q_2nde_ab_001_1",
-        "question": "Quelle est la valeur absolue de -7 ?",
-        "choix": [
-          "−7",
-          "0",
-          "7",
-          "14"
-        ],
-        "bonne_reponse": "7",
-        "niveau": "2nde",
-        "notion": "Valeur absolue(2nde)",
-        "duration": 20
-      },
-      {
-        "id": "q_2nde_ab_001_2",
-        "question": "Quel intervalle correspond à l'ensemble des nombres x tels que 2 ≤ x < 5 ?",
-        "choix": [
-          "]2 ; 5[",
-          "[2 ; 5[",
-          "]2 ; 5]",
-          "[2 ; 5]"
-        ],
-        "bonne_reponse": "[2 ; 5[",
-        "niveau": "2nde",
-        "notion": "Intervalles(2nde)",
-        "duration": 20
-      }
-    ],
-    "enseignant": "deogratiashounsou@gmail.com",
-    "matiere": "maths"
-  },
-  {
-    "id": "video_2nde_ab_002",
-    "titre": "Puissances et racines carrées",
-    "niveau": "2nde",
-    "serie": [
-      "A1",
-      "A2",
-      "B"
-    ],
-    "mois": [
-      "Septembre",
-      "Octobre",
-      "Novembre"
-    ],
-    "videoUrl": "",
-    "notions": [
-      "Puissances(2nde)",
-      "Racines carrées(2nde)"
-    ],
-    "prerequis": [
-      "Puissances(4e)",
-      "Nombres décimaux relatifs(4e)",
-      "Fractions(5e)",
-      "Calcul numérique(6e)"
-    ],
-    "questions": [
-      {
-        "id": "q_2nde_ab_002_1",
-        "question": "Quelle est la valeur de 2³ ?",
-        "choix": [
-          "6",
-          "8",
-          "9",
-          "12"
-        ],
-        "bonne_reponse": "8",
-        "niveau": "2nde",
-        "notion": "Puissances(2nde)",
-        "duration": 20
-      },
-      {
-        "id": "q_2nde_ab_002_2",
-        "question": "Quelle est la valeur de √49 ?",
-        "choix": [
-          "6",
-          "7",
-          "8",
-          "14"
-        ],
-        "bonne_reponse": "7",
-        "niveau": "2nde",
-        "notion": "Racines carrées(2nde)",
-        "duration": 20
-      }
-    ],
-    "enseignant": "deogratiashounsou@gmail.com",
-    "matiere": "maths"
-  },
-  {
-    "id": "video_2nde_ab_003",
-    "titre": "Calcul littéral et identités remarquables",
-    "niveau": "2nde",
-    "serie": [
-      "A1",
-      "A2",
-      "B"
-    ],
-    "mois": [
-      "Septembre",
-      "Octobre",
-      "Novembre"
-    ],
-    "videoUrl": "",
-    "notions": [
-      "Calcul littéral(2nde)",
-      "Identités remarquables(2nde)",
-      "Factorisation(2nde)"
-    ],
-    "prerequis": [
-      "Calcul littéral(3e)",
-      "Développement(3e)",
-      "Factorisation(3e)",
-      "Distributivité(5e)"
-    ],
-    "questions": [
-      {
-        "id": "q_2nde_ab_003_1",
-        "question": "Développer (x + 3)².",
-        "choix": [
-          "x² + 3x + 9",
-          "x² + 6x + 9",
-          "x² + 9",
-          "x² + 6x + 3"
-        ],
-        "bonne_reponse": "x² + 6x + 9",
-        "niveau": "2nde",
-        "notion": "Identités remarquables(2nde)",
-        "duration": 20
-      },
-      {
-        "id": "q_2nde_ab_003_2",
-        "question": "Factoriser x² − 9.",
-        "choix": [
-          "(x − 3)(x + 3)",
-          "(x − 9)(x + 1)",
-          "(x − 3)²",
-          "(x + 9)(x − 1)"
-        ],
-        "bonne_reponse": "(x − 3)(x + 3)",
-        "niveau": "2nde",
-        "notion": "Factorisation(2nde)",
-        "duration": 20
-      }
-    ],
-    "enseignant": "deogratiashounsou@gmail.com",
-    "matiere": "maths"
-  },
-  {
-    "id": "video_2nde_ab_004",
-    "titre": "Équations et inéquations du premier degré",
-    "niveau": "2nde",
-    "serie": [
-      "A1",
-      "A2",
-      "B"
-    ],
-    "mois": [
-      "Septembre",
-      "Octobre",
-      "Novembre"
-    ],
-    "videoUrl": "",
-    "notions": [
-      "Équations du premier degré(2nde)",
-      "Inéquations du premier degré(2nde)"
-    ],
-    "prerequis": [
-      "Calcul littéral(3e)",
-      "Équations du premier degré(3e)",
-      "Nombres relatifs(5e)",
-      "Fractions(5e)"
-    ],
-    "questions": [
-      {
-        "id": "q_2nde_ab_004_1",
-        "question": "Résoudre 2x + 6 = 14.",
-        "choix": [
-          "x = 2",
-          "x = 3",
-          "x = 4",
-          "x = 5"
-        ],
-        "bonne_reponse": "x = 4",
-        "niveau": "2nde",
-        "notion": "Équations du premier degré(2nde)",
-        "duration": 20
-      },
-      {
-        "id": "q_2nde_ab_004_2",
-        "question": "Quelle est la solution de l'inéquation 3x < 12 ?",
-        "choix": [
-          "x < 3",
-          "x < 4",
-          "x > 3",
-          "x > 4"
-        ],
-        "bonne_reponse": "x < 4",
-        "niveau": "2nde",
-        "notion": "Inéquations du premier degré(2nde)",
-        "duration": 20
-      }
-    ],
-    "enseignant": "deogratiashounsou@gmail.com",
-    "matiere": "maths"
-  },
-  {
-    "id": "video_2nde_ab_005",
-    "titre": "Fonctions : image, antécédent et représentation graphique",
-    "niveau": "2nde",
-    "serie": [
-      "A1",
-      "A2",
-      "B"
-    ],
-    "mois": [
-      "Octobre",
-      "Novembre",
-      "Décembre"
-    ],
-    "videoUrl": "",
-    "notions": [
-      "Notion de fonction(2nde)",
-      "Image et antécédent(2nde)",
-      "Représentation graphique(2nde)"
-    ],
-    "prerequis": [
-      "Application linéaire(3e)",
-      "Fonction affine(3e)",
-      "Repérage dans le plan(5e)",
-      "Coordonnées d'un point(4e)"
-    ],
-    "questions": [
-      {
-        "id": "q_2nde_ab_005_1",
-        "question": "Soit f(x) = 2x + 1. Quelle est l'image de 3 par f ?",
-        "choix": [
-          "5",
-          "6",
-          "7",
-          "8"
-        ],
-        "bonne_reponse": "7",
-        "niveau": "2nde",
-        "notion": "Image et antécédent(2nde)",
-        "duration": 20
-      },
-      {
-        "id": "q_2nde_ab_005_2",
-        "question": "Dans une fonction, comment appelle-t-on le nombre x qui donne f(x) = y ?",
-        "choix": [
-          "L'image",
-          "L'antécédent",
-          "L'ordonnée",
-          "Le coefficient directeur"
-        ],
-        "bonne_reponse": "L'antécédent",
-        "niveau": "2nde",
-        "notion": "Image et antécédent(2nde)",
-        "duration": 20
-      }
-    ],
-    "enseignant": "deogratiashounsou@gmail.com",
-    "matiere": "maths"
-  },
-  {
-    "id": "video_2nde_ab_006",
-    "titre": "Fonction affine et coefficient directeur",
-    "niveau": "2nde",
-    "serie": [
-      "A1",
-      "A2",
-      "B"
-    ],
-    "mois": [
-      "Octobre",
-      "Novembre",
-      "Décembre"
-    ],
-    "videoUrl": "",
-    "notions": [
-      "Fonction affine(2nde)",
-      "Coefficient directeur(2nde)",
-      "Ordonnée à l'origine(2nde)"
-    ],
-    "prerequis": [
-      "Proportionnalité(5e)",
-      "Proportionnalité(4e)",
-      "Application linéaire(3e)",
-      "Fonction affine(3e)",
-      "Repérage dans le plan(5e)"
-    ],
-    "questions": [
-      {
-        "id": "q_2nde_ab_006_1",
-        "question": "Dans f(x) = 3x + 2, quel est le coefficient directeur ?",
-        "choix": [
-          "2",
-          "3",
-          "5",
-          "−3"
-        ],
-        "bonne_reponse": "3",
-        "niveau": "2nde",
-        "notion": "Fonction affine(2nde)",
-        "duration": 20
-      },
-      {
-        "id": "q_2nde_ab_006_2",
-        "question": "Dans f(x) = 4x − 5, quelle est l'ordonnée à l'origine ?",
-        "choix": [
-          "4",
-          "5",
-          "−4",
-          "−5"
-        ],
-        "bonne_reponse": "−5",
-        "niveau": "2nde",
-        "notion": "Fonction affine(2nde)",
-        "duration": 20
-      }
-    ],
-    "enseignant": "deogratiashounsou@gmail.com",
-    "matiere": "maths"
-  },
-  {
-    "id": "video_2nde_ab_007",
-    "titre": "Fonction carré et variations",
-    "niveau": "2nde",
-    "serie": [
-      "A1",
-      "A2",
-      "B"
-    ],
-    "mois": [
-      "Novembre",
-      "Décembre",
-      "Janvier"
-    ],
-    "videoUrl": "",
-    "notions": [
-      "Fonction carré(2nde)",
-      "Variations d'une fonction(2nde)",
-      "Extremum d'une fonction(2nde)"
-    ],
-    "prerequis": [
-      "Puissances(4e)",
-      "Calcul littéral(3e)",
-      "Fonction(3e)",
-      "Repérage dans le plan(5e)"
-    ],
-    "questions": [
-      {
-        "id": "q_2nde_ab_007_1",
-        "question": "Pour quelle valeur de x la fonction f(x) = x² atteint-elle son minimum ?",
-        "choix": [
-          "x = −1",
-          "x = 0",
-          "x = 1",
-          "x = 2"
-        ],
-        "bonne_reponse": "x = 0",
-        "niveau": "2nde",
-        "notion": "Fonction carré(2nde)",
-        "duration": 20
-      },
-      {
-        "id": "q_2nde_ab_007_2",
-        "question": "Sur quel intervalle la fonction x² est-elle décroissante ?",
-        "choix": [
-          "]−∞ ; 0]",
-          "[0 ; +∞[",
-          "R",
-          "]−∞ ; +∞["
-        ],
-        "bonne_reponse": "]−∞ ; 0]",
-        "niveau": "2nde",
-        "notion": "Variations d'une fonction(2nde)",
-        "duration": 20
-      }
-    ],
-    "enseignant": "deogratiashounsou@gmail.com",
-    "matiere": "maths"
-  },
-  {
-    "id": "video_2nde_ab_008",
-    "titre": "Statistique descriptive",
-    "niveau": "2nde",
-    "serie": [
-      "A1",
-      "A2",
-      "B"
-    ],
-    "mois": [
-      "Janvier",
-      "Février",
-      "Mars",
-      "Avril"
-    ],
-    "videoUrl": "",
-    "notions": [
-      "Statistique(2nde)",
-      "Moyenne(2nde)",
-      "Médiane(2nde)",
-      "Étendue(2nde)"
-    ],
-    "prerequis": [
-      "Statistique(3e)",
-      "Statistique(4e)",
-      "Proportionnalité(4e)",
-      "Fractions(5e)",
-      "Nombres décimaux(6e)"
-    ],
-    "questions": [
-      {
-        "id": "q_2nde_ab_008_1",
-        "question": "Quelle est la moyenne de la série 8 ; 10 ; 12 ?",
-        "choix": [
-          "9",
-          "10",
-          "11",
-          "12"
-        ],
-        "bonne_reponse": "10",
-        "niveau": "2nde",
-        "notion": "Statistique(2nde)",
-        "duration": 20
-      },
-      {
-        "id": "q_2nde_ab_008_2",
-        "question": "Quelle est l'étendue de la série 4 ; 7 ; 9 ; 12 ?",
-        "choix": [
-          "5",
-          "6",
-          "8",
-          "12"
-        ],
-        "bonne_reponse": "8",
-        "niveau": "2nde",
-        "notion": "Statistique(2nde)",
-        "duration": 20
-      }
-    ],
-    "enseignant": "deogratiashounsou@gmail.com",
-    "matiere": "maths"
-  },
-  {
-    "id": "video_2nde_ab_009",
-    "titre": "Pourcentages et évolutions",
-    "niveau": "2nde",
-    "serie": [
-      "A1",
-      "A2",
-      "B"
-    ],
-    "mois": [
-      "Janvier",
-      "Février",
-      "Mars"
-    ],
-    "videoUrl": "",
-    "notions": [
-      "Pourcentages(2nde)",
-      "Taux d'évolution(2nde)",
-      "Coefficient multiplicateur(2nde)"
-    ],
-    "prerequis": [
-      "Proportionnalité(6e)",
-      "Proportionnalité(5e)",
-      "Proportionnalité(4e)",
-      "Pourcentages(3e)"
-    ],
-    "questions": [
-      {
-        "id": "q_2nde_ab_009_1",
-        "question": "Un prix de 10 000 FCFA augmente de 20 %. Quel est le nouveau prix ?",
-        "choix": [
-          "10 200 FCFA",
-          "11 000 FCFA",
-          "12 000 FCFA",
-          "12 200 FCFA"
-        ],
-        "bonne_reponse": "12 000 FCFA",
-        "niveau": "2nde",
-        "notion": "Pourcentages(2nde)",
-        "duration": 20
-      },
-      {
-        "id": "q_2nde_ab_009_2",
-        "question": "Quel est le coefficient multiplicateur correspondant à une baisse de 15 % ?",
-        "choix": [
-          "0,15",
-          "0,85",
-          "1,15",
-          "1,85"
-        ],
-        "bonne_reponse": "0,85",
-        "niveau": "2nde",
-        "notion": "Coefficient multiplicateur(2nde)",
-        "duration": 20
-      }
-    ],
-    "enseignant": "deogratiashounsou@gmail.com",
-    "matiere": "maths"
-  },
-  {
-    "id": "video_2nde_ab_010",
-    "titre": "Probabilités et événements",
-    "niveau": "2nde",
-    "serie": [
-      "A1",
-      "A2",
-      "B"
-    ],
-    "mois": [
-      "Février",
-      "Mars",
-      "Avril",
-      "Mai"
-    ],
-    "videoUrl": "",
-    "notions": [
-      "Probabilités(2nde)",
-      "Événements(2nde)",
-      "Échantillonnage(2nde)"
-    ],
-    "prerequis": [
-      "Probabilités(3e)",
-      "Proportionnalité(4e)",
-      "Fractions(5e)",
-      "Pourcentages(3e)"
-    ],
-    "questions": [
-      {
-        "id": "q_2nde_ab_010_1",
-        "question": "On lance un dé équilibré à six faces. Quelle est la probabilité d'obtenir un nombre pair ?",
-        "choix": [
-          "1/6",
-          "1/3",
-          "1/2",
-          "2/3"
-        ],
-        "bonne_reponse": "1/2",
-        "niveau": "2nde",
-        "notion": "Probabilités(2nde)",
-        "duration": 20
-      },
-      {
-        "id": "q_2nde_ab_010_2",
-        "question": "Une probabilité peut-elle être supérieure à 1 ?",
-        "choix": [
-          "Oui, toujours",
-          "Oui, dans certains cas",
-          "Non",
-          "Seulement pour un événement certain"
-        ],
-        "bonne_reponse": "Non",
-        "niveau": "2nde",
-        "notion": "Probabilités(2nde)",
-        "duration": 20
       }
     ],
     "enseignant": "deogratiashounsou@gmail.com",

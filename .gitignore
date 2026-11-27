@@ -3,7 +3,6 @@
 # =========================================================
 
 # Tout ignorer par défaut
-/*
 
 # Autoriser uniquement le backend
 !/backend/
@@ -87,3 +86,7 @@ backend/CODE-MathsI/assets/fonts/*.zip
 # Fichiers temporaires CODE-MathsI
 backend/CODE-MathsI/tmp/
 
+
+# Sauvegardes automatiques des données de gestion des questions
+backend/data/backups/
+*.backup_crud_*

@@ -28,12 +28,12 @@ def normaliser_matiere(value):
 
 
 def gestionnaire_obligatoire(user: User = Depends(get_current_user)):
-    """Autorise les administrateurs et les enseignants actifs."""
-    if not user.is_verified or not user.is_active or user.is_blocked:
-        raise HTTPException(status_code=403, detail="Compte non autorisé.")
-
+    """Autorise les administrateurs sans restriction et les enseignants autorisés."""
     if user.is_admin:
         return user
+
+    if not user.is_verified or not user.is_active or user.is_blocked:
+        raise HTTPException(status_code=403, detail="Compte non autorisé.")
 
     if not user.enseignant or not user.enseignant_actif:
         raise HTTPException(
@@ -45,12 +45,14 @@ def gestionnaire_obligatoire(user: User = Depends(get_current_user)):
 
 
 def administrateur_obligatoire(user: User = Depends(get_current_user)):
-    """Réserve les suppressions aux administrateurs actifs."""
-    if not user.is_verified or not user.is_active or user.is_blocked:
-        raise HTTPException(status_code=403, detail="Compte non autorisé.")
-    if not user.is_admin:
-        raise HTTPException(status_code=403, detail="Seuls les administrateurs peuvent supprimer du contenu.")
-    return user
+    """Autorise tout administrateur, indépendamment des autres indicateurs du compte."""
+    if user.is_admin:
+        return user
+
+    raise HTTPException(
+        status_code=403,
+        detail="Accès réservé aux administrateurs."
+    )
 
 
 def matieres_autorisees(user: User):

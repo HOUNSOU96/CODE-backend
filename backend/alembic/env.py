@@ -25,6 +25,12 @@ from models.document_activation import DocumentActivation
 from models.teacher_subject import TeacherSubject
 from models.user_question import UserQuestion
 from models.question_message import QuestionMessage
+from models.universal_learning import (
+    LearningDomain, LearningSubdomain, Learning,
+    TeacherLearningAssignment, UniversalQuestion, UniversalVideo,
+    UniversalVideoQuestion, UniversalEvaluation, UniversalAnswer,
+    UniversalResult
+)
 from models.document_version import DocumentVersion
 
 # ---------------------------------------------------------

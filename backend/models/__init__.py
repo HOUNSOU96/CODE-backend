@@ -18,7 +18,10 @@ from .school import School, SchoolMembership, SchoolDirector
 
 from .pending_user import PendingUser
 from .project_idea import ProjectIdea
+from .project_media import ProjectMedia
 from .question import Question
+from .resultat import Resultat
+from .test_en_cours import TestEnCours
 from .remediation_progress import RemediationProgress
 from .remediation_videos import RemediationVideo
 from .video_questions import VideoQuestion
@@ -36,6 +39,12 @@ from .order import Order
 from .teacher_subject import TeacherSubject
 from .user_question import UserQuestion
 from .question_message import QuestionMessage
+from .universal_learning import (
+    LearningDomain, LearningSubdomain, Learning,
+    TeacherLearningAssignment, UniversalQuestion, UniversalVideo,
+    UniversalVideoQuestion, UniversalEvaluation, UniversalAnswer,
+    UniversalResult
+)
 
 
 # ============================================================

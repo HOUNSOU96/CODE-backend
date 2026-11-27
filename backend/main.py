@@ -47,6 +47,7 @@ from routes.ia import router as ia_router
 from pydantic import BaseModel, ConfigDict, Field
 from routes.school import router as school_router
 from routes.gestion_questions import router as gestion_questions_router
+from routes.universal_learning import router as universal_learning_router
 
 
 # -------------------- Initialisation -------------------- #
@@ -310,6 +311,8 @@ app.include_router(question_messages_router)
 app.include_router(ia_router)
 
 app.include_router(school_router)
+app.include_router(gestion_questions_router, prefix="/api/gestion-questions", tags=["Gestion des questions"])
+app.include_router(universal_learning_router)
 # -------------------- Debug Middleware -------------------- #
 async def update_last_seen_in_db(user_id: int):
     db = next(get_db())
