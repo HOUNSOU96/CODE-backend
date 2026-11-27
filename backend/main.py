@@ -60,6 +60,7 @@ RESULTATS_FILE = os.path.join(DATA_DIR, "resultats.json")
 QUESTIONS_FILE = os.path.join(DATA_DIR, "questions.json")
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 os.makedirs(STATIC_DIR, exist_ok=True)
+os.makedirs(os.path.join(BASE_DIR, "Images"), exist_ok=True)
 
 app = FastAPI()
 
@@ -69,7 +70,7 @@ if not os.path.exists(STATIC_DIR):
     print(f"Erreur : le dossier {STATIC_DIR} n'existe pas !")
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
-app.mount("/images", StaticFiles(directory="Images"), name="images")
+app.mount("/images", StaticFiles(directory=os.path.join(BASE_DIR, "Images"), check_dir=False), name="images")
 
 app.include_router(activation_router)
 app.include_router(document_jobs_router)
@@ -211,21 +212,21 @@ announcements: List[Announcement] = [
         type="alerte",
         message="📩 Cette plateforme est purement éducative.",
         start_date=datetime(2026, 8, 28),
-        end_date=datetime(2026, 12, 30),
+        end_date=datetime(2026, 11, 27),
     ),
     Announcement(
         id=2,
         type="avantage",
         message="📩 Pour nous soutenir, contactez-nous par WhatsApp : +229 01 61 86 64 53     ou    par mail : deogratiashounsou@gmail.com",
         start_date=datetime(2026, 8, 28),
-        end_date=datetime(2026, 12, 31),
+        end_date=datetime(2026, 11, 27),
     ),
     Announcement(
         id=3,
         type="info",
         message="📩 Pour vos différentes publicités, contactez-nous par WhatsApp : +229 01 61 86 64 53 (HOUNSOU Déo-Gratias S.)     ou    par mail : deogratiashounsou@gmail.com",
         start_date=datetime(2026, 8, 28),
-        end_date=datetime(2026, 12, 31),
+        end_date=datetime(2026, 11, 27),
     ),
 ]
 

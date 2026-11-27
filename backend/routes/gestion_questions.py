@@ -6,7 +6,7 @@ import uuid
 from pathlib import Path
 from typing import Optional
 
-from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request, UploadFile, File
 from sqlalchemy.orm import Session
 
 from dependencies import get_current_user
@@ -376,6 +376,53 @@ def obtenir_questions(
 
     total = sum(len(v.get("questions", [])) for v in resultat) if source == "remediations" else len(resultat)
     return {"source": source, "total": total, "elements": len(resultat), "resultats": resultat}
+
+
+
+
+# ---------------- UPLOAD DES IMAGES ----------------
+
+@router.post("/image")
+async def televerser_image(
+    fichier: UploadFile = File(...),
+    user: User = Depends(gestionnaire_obligatoire)
+):
+    """Enregistre une image utilisée par une question ou une vidéo."""
+    types_autorises = {
+        "image/jpeg": ".jpg",
+        "image/png": ".png",
+        "image/webp": ".webp",
+        "image/gif": ".gif",
+    }
+
+    extension = types_autorises.get(fichier.content_type or "")
+    if not extension:
+        raise HTTPException(
+            status_code=400,
+            detail="Format non accepté. Utilisez JPG, PNG, WEBP ou GIF."
+        )
+
+    contenu = await fichier.read(8 * 1024 * 1024 + 1)
+    if not contenu:
+        raise HTTPException(status_code=400, detail="Le fichier image est vide.")
+    if len(contenu) > 8 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="L'image ne doit pas dépasser 8 Mo.")
+
+    dossier_images = BASE_DIR / "Images" / "gestion_questions"
+    dossier_images.mkdir(parents=True, exist_ok=True)
+
+    nom = uuid.uuid4().hex + extension
+    destination = dossier_images / nom
+
+    try:
+        destination.write_bytes(contenu)
+    except OSError:
+        raise HTTPException(status_code=500, detail="Impossible d'enregistrer cette image.")
+
+    return {
+        "message": "Image téléversée.",
+        "image": f"/images/gestion_questions/{nom}"
+    }
 
 
 # ---------------- BANQUE PRINCIPALE ----------------
