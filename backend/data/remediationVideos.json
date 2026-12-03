@@ -63392,5 +63392,599 @@
     ],
     "enseignant": "deogratiashounsou@gmail.com",
     "matiere": "maths"
+  },
+  {
+    "id": "video_2nde_ab_001",
+    "titre": "Nombres réels, intervalles et valeur absolue",
+    "niveau": "2nde",
+    "serie": [
+      "A1",
+      "A2",
+      "B"
+    ],
+    "mois": [
+      "Septembre",
+      "Octobre",
+      "Novembre"
+    ],
+    "videoUrl": "",
+    "notions": [
+      "Nombres réels(2nde)",
+      "Intervalles(2nde)",
+      "Valeur absolue(2nde)"
+    ],
+    "prerequis": [
+      "Nombres décimaux relatifs(4e)",
+      "Nombres rationnels(4e)",
+      "Nombres relatifs(5e)",
+      "Fractions(5e)",
+      "Nombres décimaux(6e)"
+    ],
+    "questions": [
+      {
+        "id": "q_2nde_ab_001_1",
+        "question": "Quelle est la valeur absolue de -7 ?",
+        "choix": [
+          "−7",
+          "0",
+          "7",
+          "14"
+        ],
+        "bonne_reponse": "7",
+        "niveau": "2nde",
+        "notion": "Valeur absolue(2nde)",
+        "duration": 20
+      },
+      {
+        "id": "q_2nde_ab_001_2",
+        "question": "Quel intervalle correspond à l'ensemble des nombres x tels que 2 ≤ x < 5 ?",
+        "choix": [
+          "]2 ; 5[",
+          "[2 ; 5[",
+          "]2 ; 5]",
+          "[2 ; 5]"
+        ],
+        "bonne_reponse": "[2 ; 5[",
+        "niveau": "2nde",
+        "notion": "Intervalles(2nde)",
+        "duration": 20
+      }
+    ],
+    "enseignant": "deogratiashounsou@gmail.com",
+    "matiere": "maths"
+  },
+  {
+    "id": "video_2nde_ab_002",
+    "titre": "Puissances et racines carrées",
+    "niveau": "2nde",
+    "serie": [
+      "A1",
+      "A2",
+      "B"
+    ],
+    "mois": [
+      "Septembre",
+      "Octobre",
+      "Novembre"
+    ],
+    "videoUrl": "",
+    "notions": [
+      "Puissances(2nde)",
+      "Racines carrées(2nde)"
+    ],
+    "prerequis": [
+      "Puissances(4e)",
+      "Nombres décimaux relatifs(4e)",
+      "Fractions(5e)",
+      "Calcul numérique(6e)"
+    ],
+    "questions": [
+      {
+        "id": "q_2nde_ab_002_1",
+        "question": "Quelle est la valeur de 2³ ?",
+        "choix": [
+          "6",
+          "8",
+          "9",
+          "12"
+        ],
+        "bonne_reponse": "8",
+        "niveau": "2nde",
+        "notion": "Puissances(2nde)",
+        "duration": 20
+      },
+      {
+        "id": "q_2nde_ab_002_2",
+        "question": "Quelle est la valeur de √49 ?",
+        "choix": [
+          "6",
+          "7",
+          "8",
+          "14"
+        ],
+        "bonne_reponse": "7",
+        "niveau": "2nde",
+        "notion": "Racines carrées(2nde)",
+        "duration": 20
+      }
+    ],
+    "enseignant": "deogratiashounsou@gmail.com",
+    "matiere": "maths"
+  },
+  {
+    "id": "video_2nde_ab_003",
+    "titre": "Calcul littéral et identités remarquables",
+    "niveau": "2nde",
+    "serie": [
+      "A1",
+      "A2",
+      "B"
+    ],
+    "mois": [
+      "Septembre",
+      "Octobre",
+      "Novembre"
+    ],
+    "videoUrl": "",
+    "notions": [
+      "Calcul littéral(2nde)",
+      "Identités remarquables(2nde)",
+      "Factorisation(2nde)"
+    ],
+    "prerequis": [
+      "Calcul littéral(3e)",
+      "Développement(3e)",
+      "Factorisation(3e)",
+      "Distributivité(5e)"
+    ],
+    "questions": [
+      {
+        "id": "q_2nde_ab_003_1",
+        "question": "Développer (x + 3)².",
+        "choix": [
+          "x² + 3x + 9",
+          "x² + 6x + 9",
+          "x² + 9",
+          "x² + 6x + 3"
+        ],
+        "bonne_reponse": "x² + 6x + 9",
+        "niveau": "2nde",
+        "notion": "Identités remarquables(2nde)",
+        "duration": 20
+      },
+      {
+        "id": "q_2nde_ab_003_2",
+        "question": "Factoriser x² − 9.",
+        "choix": [
+          "(x − 3)(x + 3)",
+          "(x − 9)(x + 1)",
+          "(x − 3)²",
+          "(x + 9)(x − 1)"
+        ],
+        "bonne_reponse": "(x − 3)(x + 3)",
+        "niveau": "2nde",
+        "notion": "Factorisation(2nde)",
+        "duration": 20
+      }
+    ],
+    "enseignant": "deogratiashounsou@gmail.com",
+    "matiere": "maths"
+  },
+  {
+    "id": "video_2nde_ab_004",
+    "titre": "Équations et inéquations du premier degré",
+    "niveau": "2nde",
+    "serie": [
+      "A1",
+      "A2",
+      "B"
+    ],
+    "mois": [
+      "Septembre",
+      "Octobre",
+      "Novembre"
+    ],
+    "videoUrl": "",
+    "notions": [
+      "Équations du premier degré(2nde)",
+      "Inéquations du premier degré(2nde)"
+    ],
+    "prerequis": [
+      "Calcul littéral(3e)",
+      "Équations du premier degré(3e)",
+      "Nombres relatifs(5e)",
+      "Fractions(5e)"
+    ],
+    "questions": [
+      {
+        "id": "q_2nde_ab_004_1",
+        "question": "Résoudre 2x + 6 = 14.",
+        "choix": [
+          "x = 2",
+          "x = 3",
+          "x = 4",
+          "x = 5"
+        ],
+        "bonne_reponse": "x = 4",
+        "niveau": "2nde",
+        "notion": "Équations du premier degré(2nde)",
+        "duration": 20
+      },
+      {
+        "id": "q_2nde_ab_004_2",
+        "question": "Quelle est la solution de l'inéquation 3x < 12 ?",
+        "choix": [
+          "x < 3",
+          "x < 4",
+          "x > 3",
+          "x > 4"
+        ],
+        "bonne_reponse": "x < 4",
+        "niveau": "2nde",
+        "notion": "Inéquations du premier degré(2nde)",
+        "duration": 20
+      }
+    ],
+    "enseignant": "deogratiashounsou@gmail.com",
+    "matiere": "maths"
+  },
+  {
+    "id": "video_2nde_ab_005",
+    "titre": "Fonctions : image, antécédent et représentation graphique",
+    "niveau": "2nde",
+    "serie": [
+      "A1",
+      "A2",
+      "B"
+    ],
+    "mois": [
+      "Octobre",
+      "Novembre",
+      "Décembre"
+    ],
+    "videoUrl": "",
+    "notions": [
+      "Notion de fonction(2nde)",
+      "Image et antécédent(2nde)",
+      "Représentation graphique(2nde)"
+    ],
+    "prerequis": [
+      "Application linéaire(3e)",
+      "Fonction affine(3e)",
+      "Repérage dans le plan(5e)",
+      "Coordonnées d'un point(4e)"
+    ],
+    "questions": [
+      {
+        "id": "q_2nde_ab_005_1",
+        "question": "Soit f(x) = 2x + 1. Quelle est l'image de 3 par f ?",
+        "choix": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "bonne_reponse": "7",
+        "niveau": "2nde",
+        "notion": "Image et antécédent(2nde)",
+        "duration": 20
+      },
+      {
+        "id": "q_2nde_ab_005_2",
+        "question": "Dans une fonction, comment appelle-t-on le nombre x qui donne f(x) = y ?",
+        "choix": [
+          "L'image",
+          "L'antécédent",
+          "L'ordonnée",
+          "Le coefficient directeur"
+        ],
+        "bonne_reponse": "L'antécédent",
+        "niveau": "2nde",
+        "notion": "Image et antécédent(2nde)",
+        "duration": 20
+      }
+    ],
+    "enseignant": "deogratiashounsou@gmail.com",
+    "matiere": "maths"
+  },
+  {
+    "id": "video_2nde_ab_006",
+    "titre": "Fonction affine et coefficient directeur",
+    "niveau": "2nde",
+    "serie": [
+      "A1",
+      "A2",
+      "B"
+    ],
+    "mois": [
+      "Octobre",
+      "Novembre",
+      "Décembre"
+    ],
+    "videoUrl": "",
+    "notions": [
+      "Fonction affine(2nde)",
+      "Coefficient directeur(2nde)",
+      "Ordonnée à l'origine(2nde)"
+    ],
+    "prerequis": [
+      "Proportionnalité(5e)",
+      "Proportionnalité(4e)",
+      "Application linéaire(3e)",
+      "Fonction affine(3e)",
+      "Repérage dans le plan(5e)"
+    ],
+    "questions": [
+      {
+        "id": "q_2nde_ab_006_1",
+        "question": "Dans f(x) = 3x + 2, quel est le coefficient directeur ?",
+        "choix": [
+          "2",
+          "3",
+          "5",
+          "−3"
+        ],
+        "bonne_reponse": "3",
+        "niveau": "2nde",
+        "notion": "Fonction affine(2nde)",
+        "duration": 20
+      },
+      {
+        "id": "q_2nde_ab_006_2",
+        "question": "Dans f(x) = 4x − 5, quelle est l'ordonnée à l'origine ?",
+        "choix": [
+          "4",
+          "5",
+          "−4",
+          "−5"
+        ],
+        "bonne_reponse": "−5",
+        "niveau": "2nde",
+        "notion": "Fonction affine(2nde)",
+        "duration": 20
+      }
+    ],
+    "enseignant": "deogratiashounsou@gmail.com",
+    "matiere": "maths"
+  },
+  {
+    "id": "video_2nde_ab_007",
+    "titre": "Fonction carré et variations",
+    "niveau": "2nde",
+    "serie": [
+      "A1",
+      "A2",
+      "B"
+    ],
+    "mois": [
+      "Novembre",
+      "Décembre",
+      "Janvier"
+    ],
+    "videoUrl": "",
+    "notions": [
+      "Fonction carré(2nde)",
+      "Variations d'une fonction(2nde)",
+      "Extremum d'une fonction(2nde)"
+    ],
+    "prerequis": [
+      "Puissances(4e)",
+      "Calcul littéral(3e)",
+      "Fonction(3e)",
+      "Repérage dans le plan(5e)"
+    ],
+    "questions": [
+      {
+        "id": "q_2nde_ab_007_1",
+        "question": "Pour quelle valeur de x la fonction f(x) = x² atteint-elle son minimum ?",
+        "choix": [
+          "x = −1",
+          "x = 0",
+          "x = 1",
+          "x = 2"
+        ],
+        "bonne_reponse": "x = 0",
+        "niveau": "2nde",
+        "notion": "Fonction carré(2nde)",
+        "duration": 20
+      },
+      {
+        "id": "q_2nde_ab_007_2",
+        "question": "Sur quel intervalle la fonction x² est-elle décroissante ?",
+        "choix": [
+          "]−∞ ; 0]",
+          "[0 ; +∞[",
+          "R",
+          "]−∞ ; +∞["
+        ],
+        "bonne_reponse": "]−∞ ; 0]",
+        "niveau": "2nde",
+        "notion": "Variations d'une fonction(2nde)",
+        "duration": 20
+      }
+    ],
+    "enseignant": "deogratiashounsou@gmail.com",
+    "matiere": "maths"
+  },
+  {
+    "id": "video_2nde_ab_008",
+    "titre": "Statistique descriptive",
+    "niveau": "2nde",
+    "serie": [
+      "A1",
+      "A2",
+      "B"
+    ],
+    "mois": [
+      "Janvier",
+      "Février",
+      "Mars",
+      "Avril"
+    ],
+    "videoUrl": "",
+    "notions": [
+      "Statistique(2nde)",
+      "Moyenne(2nde)",
+      "Médiane(2nde)",
+      "Étendue(2nde)"
+    ],
+    "prerequis": [
+      "Statistique(3e)",
+      "Statistique(4e)",
+      "Proportionnalité(4e)",
+      "Fractions(5e)",
+      "Nombres décimaux(6e)"
+    ],
+    "questions": [
+      {
+        "id": "q_2nde_ab_008_1",
+        "question": "Quelle est la moyenne de la série 8 ; 10 ; 12 ?",
+        "choix": [
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "bonne_reponse": "10",
+        "niveau": "2nde",
+        "notion": "Statistique(2nde)",
+        "duration": 20
+      },
+      {
+        "id": "q_2nde_ab_008_2",
+        "question": "Quelle est l'étendue de la série 4 ; 7 ; 9 ; 12 ?",
+        "choix": [
+          "5",
+          "6",
+          "8",
+          "12"
+        ],
+        "bonne_reponse": "8",
+        "niveau": "2nde",
+        "notion": "Statistique(2nde)",
+        "duration": 20
+      }
+    ],
+    "enseignant": "deogratiashounsou@gmail.com",
+    "matiere": "maths"
+  },
+  {
+    "id": "video_2nde_ab_009",
+    "titre": "Pourcentages et évolutions",
+    "niveau": "2nde",
+    "serie": [
+      "A1",
+      "A2",
+      "B"
+    ],
+    "mois": [
+      "Janvier",
+      "Février",
+      "Mars"
+    ],
+    "videoUrl": "",
+    "notions": [
+      "Pourcentages(2nde)",
+      "Taux d'évolution(2nde)",
+      "Coefficient multiplicateur(2nde)"
+    ],
+    "prerequis": [
+      "Proportionnalité(6e)",
+      "Proportionnalité(5e)",
+      "Proportionnalité(4e)",
+      "Pourcentages(3e)"
+    ],
+    "questions": [
+      {
+        "id": "q_2nde_ab_009_1",
+        "question": "Un prix de 10 000 FCFA augmente de 20 %. Quel est le nouveau prix ?",
+        "choix": [
+          "10 200 FCFA",
+          "11 000 FCFA",
+          "12 000 FCFA",
+          "12 200 FCFA"
+        ],
+        "bonne_reponse": "12 000 FCFA",
+        "niveau": "2nde",
+        "notion": "Pourcentages(2nde)",
+        "duration": 20
+      },
+      {
+        "id": "q_2nde_ab_009_2",
+        "question": "Quel est le coefficient multiplicateur correspondant à une baisse de 15 % ?",
+        "choix": [
+          "0,15",
+          "0,85",
+          "1,15",
+          "1,85"
+        ],
+        "bonne_reponse": "0,85",
+        "niveau": "2nde",
+        "notion": "Coefficient multiplicateur(2nde)",
+        "duration": 20
+      }
+    ],
+    "enseignant": "deogratiashounsou@gmail.com",
+    "matiere": "maths"
+  },
+  {
+    "id": "video_2nde_ab_010",
+    "titre": "Probabilités et événements",
+    "niveau": "2nde",
+    "serie": [
+      "A1",
+      "A2",
+      "B"
+    ],
+    "mois": [
+      "Février",
+      "Mars",
+      "Avril",
+      "Mai"
+    ],
+    "videoUrl": "",
+    "notions": [
+      "Probabilités(2nde)",
+      "Événements(2nde)",
+      "Échantillonnage(2nde)"
+    ],
+    "prerequis": [
+      "Probabilités(3e)",
+      "Proportionnalité(4e)",
+      "Fractions(5e)",
+      "Pourcentages(3e)"
+    ],
+    "questions": [
+      {
+        "id": "q_2nde_ab_010_1",
+        "question": "On lance un dé équilibré à six faces. Quelle est la probabilité d'obtenir un nombre pair ?",
+        "choix": [
+          "1/6",
+          "1/3",
+          "1/2",
+          "2/3"
+        ],
+        "bonne_reponse": "1/2",
+        "niveau": "2nde",
+        "notion": "Probabilités(2nde)",
+        "duration": 20
+      },
+      {
+        "id": "q_2nde_ab_010_2",
+        "question": "Une probabilité peut-elle être supérieure à 1 ?",
+        "choix": [
+          "Oui, toujours",
+          "Oui, dans certains cas",
+          "Non",
+          "Seulement pour un événement certain"
+        ],
+        "bonne_reponse": "Non",
+        "niveau": "2nde",
+        "notion": "Probabilités(2nde)",
+        "duration": 20
+      }
+    ],
+    "enseignant": "deogratiashounsou@gmail.com",
+    "matiere": "maths"
   }
 ]
