@@ -84,11 +84,15 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
     if not verify_password(data.password, user.hashed_password):
         raise HTTPException(status_code=401, detail="Email ou mot de passe incorrect.")
 
-    if user.is_blocked:
-        raise HTTPException(status_code=403, detail="USER_BLOCKED")
+    # Les administrateurs conservent leur accès prioritaire.
+    # Les restrictions de blocage et de validation s'appliquent
+    # uniquement aux comptes non administrateurs.
+    if not user.is_admin:
+        if user.is_blocked:
+            raise HTTPException(status_code=403, detail="USER_BLOCKED")
 
-    if not user.is_validated:
-        raise HTTPException(status_code=403, detail="USER_NOT_VALIDATED")
+        if not user.is_validated:
+            raise HTTPException(status_code=403, detail="USER_NOT_VALIDATED")
 
     # 🔹 Mise à jour activité
     user.last_seen = datetime.utcnow()
@@ -114,6 +118,9 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
         "email": user.email,
         "is_admin": user.is_admin,
         "is_validated": user.is_validated,
+        "is_active": user.is_active,
+        "is_verified": user.is_verified,
+        "is_blocked": user.is_blocked,
         "enseignant": user.enseignant,
         "enseignant_actif": user.enseignant_actif,
         "teacher_profile_validated": user.teacher_profile_validated,
@@ -366,6 +373,7 @@ def me(current_user: User = Depends(get_current_user)):
         "prenom": current_user.prenom,
         "is_active": current_user.is_active,
         "is_verified": current_user.is_verified,
+        "is_blocked": current_user.is_blocked,
         "is_admin": current_user.is_admin,
         "enseignant": current_user.enseignant,
         "enseignant_actif": current_user.enseignant_actif,

@@ -1,14 +1,30 @@
 from datetime import datetime
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel, Field
+import os
+import json
+import logging
+from io import BytesIO
+from uuid import uuid4
+
+import cloudinary
+import cloudinary.uploader
+
+from fastapi import (
+    APIRouter, Depends, HTTPException, status,
+    File, Form, UploadFile
+)
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from database import get_db
 from dependencies import get_current_user
 from models.user import User
 from models.project_idea import ProjectIdea
+from models.project_media import ProjectMedia
+
+
+logger = logging.getLogger(__name__)
 
 
 # ==========================================================
@@ -64,6 +80,14 @@ class ProjectIdeaCreate(BaseModel):
     declaration_droits: bool = False
 
 
+class ProjectMediaPublic(BaseModel):
+    id: int
+    media_type: str
+    url: str
+    caption: Optional[str] = None
+    display_order: int
+
+
 class ProjectIdeaPublic(BaseModel):
     """
     Informations publiques d'une idée publiée.
@@ -89,12 +113,15 @@ class ProjectIdeaPublic(BaseModel):
     categorie: Optional[str]
 
     date_publication: Optional[datetime]
+    medias: List[ProjectMediaPublic] = Field(default_factory=list)
 
 
 class ProjectIdeaAdmin(BaseModel):
     """
     Informations complètes destinées à l'administration CODE.
     """
+
+    model_config = ConfigDict(from_attributes=True)
 
     id: int
 
@@ -124,6 +151,8 @@ class ProjectIdeaAdmin(BaseModel):
     date_examen: Optional[datetime]
     date_publication: Optional[datetime]
 
+    medias: List[ProjectMediaPublic] = Field(default_factory=list)
+
 
 class ProjectStatusUpdate(BaseModel):
     statut: str
@@ -152,6 +181,26 @@ def verifier_admin(current_user: User):
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Accès réservé aux administrateurs"
         )
+
+
+def obtenir_medias_publics(db: Session, project_id: int):
+    medias = (
+        db.query(ProjectMedia)
+        .filter(ProjectMedia.project_id == project_id)
+        .order_by(ProjectMedia.display_order.asc(), ProjectMedia.id.asc())
+        .all()
+    )
+
+    return [
+        ProjectMediaPublic(
+            id=media.id,
+            media_type=media.media_type,
+            url=media.url,
+            caption=media.caption,
+            display_order=media.display_order,
+        )
+        for media in medias
+    ]
 
 
 # ==========================================================
@@ -283,8 +332,212 @@ def soumettre_projet(
     }
 
 
+
+# ==========================================================
+# SOUMISSION D'UN PROJET AVEC IMAGES ET VIDÉOS
+# ==========================================================
+
+@router.post(
+    "/soumettre-multimedia",
+    status_code=status.HTTP_201_CREATED
+)
+async def soumettre_projet_multimedia(
+    nom: str = Form(...),
+    prenom: str = Form(...),
+    email: str = Form(...),
+    telephone: str = Form(...),
+    pays: str = Form(...),
+    titre: str = Form(...),
+    description: str = Form(...),
+    probleme: Optional[str] = Form(None),
+    solution: Optional[str] = Form(None),
+    vision: Optional[str] = Form(None),
+    impact: Optional[str] = Form(None),
+    categorie: Optional[str] = Form(None),
+    consentement_publication: bool = Form(...),
+    declaration_droits: bool = Form(...),
+    medias: List[UploadFile] = File(...),
+    db: Session = Depends(get_db),
+):
+    if not consentement_publication:
+        raise HTTPException(
+            status_code=400,
+            detail="Vous devez autoriser CODE à publier votre idée après examen."
+        )
+
+    if not declaration_droits:
+        raise HTTPException(
+            status_code=400,
+            detail="Vous devez accepter la déclaration relative à l'exploitation libre de l'idée."
+        )
+
+    if not medias or len(medias) > 5:
+        raise HTTPException(
+            status_code=400,
+            detail="Vous devez joindre entre 1 et 5 fichiers."
+        )
+
+    cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME")
+    api_key = os.getenv("CLOUDINARY_API_KEY")
+    api_secret = os.getenv("CLOUDINARY_API_SECRET")
+
+    if not all([cloud_name, api_key, api_secret]):
+        raise HTTPException(
+            status_code=503,
+            detail="Le service de stockage des médias n'est pas configuré."
+        )
+
+    cloudinary.config(
+        cloud_name=cloud_name,
+        api_key=api_key,
+        api_secret=api_secret,
+        secure=True,
+    )
+
+    types_autorises = {
+        "image/jpeg": ("image", 8 * 1024 * 1024),
+        "image/png": ("image", 8 * 1024 * 1024),
+        "image/webp": ("image", 8 * 1024 * 1024),
+        "image/gif": ("image", 8 * 1024 * 1024),
+        "video/mp4": ("video", 50 * 1024 * 1024),
+        "video/webm": ("video", 50 * 1024 * 1024),
+        "video/quicktime": ("video", 50 * 1024 * 1024),
+    }
+
+    nouvelle_idee = ProjectIdea(
+        nom=nom.strip(),
+        prenom=prenom.strip(),
+        email=email.strip(),
+        telephone=telephone.strip(),
+        pays=pays.strip(),
+        titre=titre.strip(),
+        description=description.strip(),
+        probleme=probleme.strip() if probleme and probleme.strip() else None,
+        solution=solution.strip() if solution and solution.strip() else None,
+        vision=vision.strip() if vision and vision.strip() else None,
+        impact=impact.strip() if impact and impact.strip() else None,
+        categorie=categorie.strip() if categorie and categorie.strip() else None,
+        statut="pending",
+        consentement_publication=True,
+        declaration_droits=True,
+        date_soumission=datetime.utcnow(),
+    )
+
+    ressources_televersees = []
+
+    try:
+        db.add(nouvelle_idee)
+        db.flush()
+
+        for ordre, fichier in enumerate(medias):
+            configuration = types_autorises.get(fichier.content_type or "")
+
+            if not configuration:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Format non accepté : {fichier.filename}"
+                )
+
+            type_ressource, taille_max = configuration
+            # Lire au maximum la limite autorisée + 1 octet.
+            contenu = await fichier.read(taille_max + 1)
+
+            if len(contenu) > taille_max:
+                limite = "8 Mo" if type_ressource == "image" else "50 Mo"
+                raise HTTPException(
+                    status_code=413,
+                    detail=f"{fichier.filename} dépasse la limite de {limite}."
+                )
+
+            if not contenu:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Le fichier {fichier.filename} est vide."
+                )
+
+            public_id = f"CODE/projets/{uuid4().hex}"
+
+            resultat = cloudinary.uploader.upload(
+                BytesIO(contenu),
+                public_id=public_id,
+                resource_type=type_ressource,
+                overwrite=False,
+                invalidate=True,
+            )
+
+            vrai_public_id = resultat.get("public_id") or public_id
+            url = resultat.get("secure_url")
+
+            # Enregistrer immédiatement la ressource pour permettre
+            # son nettoyage si la réponse Cloudinary est incomplète.
+            ressources_televersees.append(
+                (vrai_public_id, type_ressource)
+            )
+
+            if not resultat.get("public_id") or not url:
+                raise RuntimeError(
+                    "Cloudinary n'a pas retourné les informations du média."
+                )
+
+            db.add(ProjectMedia(
+                project_id=nouvelle_idee.id,
+                media_type=type_ressource,
+                url=url,
+                public_id=vrai_public_id,
+                caption=None,
+                display_order=ordre,
+            ))
+
+        db.commit()
+        db.refresh(nouvelle_idee)
+
+        return {
+            "message": "Votre projet et ses médias ont été soumis à l'équipe CODE pour examen.",
+            "id": nouvelle_idee.id,
+            "statut": nouvelle_idee.statut,
+            "nombre_medias": len(ressources_televersees),
+        }
+
+    except HTTPException:
+        db.rollback()
+        for public_id, resource_type in ressources_televersees:
+            try:
+                cloudinary.uploader.destroy(
+                    public_id,
+                    resource_type=resource_type,
+                    invalidate=True,
+                )
+            except Exception:
+                logger.exception(
+                    "Échec du nettoyage Cloudinary pour %s",
+                    public_id
+                )
+        raise
+
+    except Exception as exc:
+        db.rollback()
+        for public_id, resource_type in ressources_televersees:
+            try:
+                cloudinary.uploader.destroy(
+                    public_id,
+                    resource_type=resource_type,
+                    invalidate=True,
+                )
+            except Exception:
+                logger.exception(
+                    "Échec du nettoyage Cloudinary pour %s",
+                    public_id
+                )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Une erreur est survenue pendant l'enregistrement du projet multimédia."
+        ) from exc
+
+
 # ==========================================================
 # PROJETS PUBLIÉS — PUBLIC
+
 # ==========================================================
 
 @router.get(
@@ -331,7 +584,8 @@ def get_projets_publics(
 
             categorie=projet.categorie,
 
-            date_publication=projet.date_publication
+            date_publication=projet.date_publication,
+            medias=obtenir_medias_publics(db, projet.id),
         )
         for projet in projets
     ]
@@ -364,7 +618,17 @@ def get_toutes_les_idees(
         .all()
     )
 
-    return projets
+    return [
+        ProjectIdeaAdmin(
+            **{
+                field: getattr(projet, field)
+                for field in ProjectIdeaAdmin.model_fields
+                if field != "medias"
+            },
+            medias=obtenir_medias_publics(db, projet.id),
+        )
+        for projet in projets
+    ]
 
 
 # ==========================================================
@@ -399,7 +663,14 @@ def get_idee_admin(
             detail="Idée introuvable"
         )
 
-    return projet
+    return ProjectIdeaAdmin(
+        **{
+            field: getattr(projet, field)
+            for field in ProjectIdeaAdmin.model_fields
+            if field != "medias"
+        },
+        medias=obtenir_medias_publics(db, projet.id),
+    )
 
 
 # ==========================================================
@@ -669,8 +940,45 @@ def supprimer_projet(
             detail="Idée introuvable"
         )
 
+    medias_associes = (
+        db.query(ProjectMedia)
+        .filter(ProjectMedia.project_id == project_id)
+        .all()
+    )
+
+    # Capturer les identifiants avant la suppression SQL.
+    ressources_a_supprimer = [
+        (media.public_id, media.media_type)
+        for media in medias_associes
+    ]
+
+    for media in medias_associes:
+        db.delete(media)
+
     db.delete(projet)
     db.commit()
+
+    # Configuration Cloudinary avant le nettoyage des fichiers distants.
+    cloudinary.config(
+        cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME"),
+        api_key=os.getenv("CLOUDINARY_API_KEY"),
+        api_secret=os.getenv("CLOUDINARY_API_SECRET"),
+        secure=True,
+    )
+
+    # Nettoyage Cloudinary après validation de la suppression en base.
+    for public_id, resource_type in ressources_a_supprimer:
+        try:
+            cloudinary.uploader.destroy(
+                public_id,
+                resource_type=resource_type,
+                invalidate=True,
+            )
+        except Exception:
+            logger.exception(
+                "Échec de la suppression Cloudinary pour %s",
+                public_id
+            )
 
     return {
         "message": "Idée supprimée définitivement.",
@@ -679,6 +987,333 @@ def supprimer_projet(
 
 
 # ==========================================================
+
+
+# ==========================================================
+# ADMIN — OUTILS DE GESTION DES MÉDIAS
+# ==========================================================
+
+def configurer_cloudinary_admin():
+    cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME")
+    api_key = os.getenv("CLOUDINARY_API_KEY")
+    api_secret = os.getenv("CLOUDINARY_API_SECRET")
+
+    if not all([cloud_name, api_key, api_secret]):
+        raise HTTPException(
+            status_code=503,
+            detail="Le stockage des médias n'est pas configuré."
+        )
+
+    cloudinary.config(
+        cloud_name=cloud_name,
+        api_key=api_key,
+        api_secret=api_secret,
+        secure=True,
+    )
+
+
+async def televerser_medias_admin(fichiers, project_id):
+    types_autorises = {
+        "image/jpeg": ("image", 8 * 1024 * 1024),
+        "image/png": ("image", 8 * 1024 * 1024),
+        "image/webp": ("image", 8 * 1024 * 1024),
+        "image/gif": ("image", 8 * 1024 * 1024),
+        "video/mp4": ("video", 50 * 1024 * 1024),
+        "video/webm": ("video", 50 * 1024 * 1024),
+        "video/quicktime": ("video", 50 * 1024 * 1024),
+    }
+
+    ressources = []
+    medias_db = []
+
+    for ordre, fichier in enumerate(fichiers):
+        configuration = types_autorises.get(fichier.content_type or "")
+
+        if not configuration:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Format non accepté : {fichier.filename}"
+            )
+
+        type_ressource, taille_max = configuration
+        contenu = await fichier.read(taille_max + 1)
+
+        if not contenu:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Le fichier {fichier.filename} est vide."
+            )
+
+        if len(contenu) > taille_max:
+            limite = "8 Mo" if type_ressource == "image" else "50 Mo"
+            raise HTTPException(
+                status_code=413,
+                detail=f"{fichier.filename} dépasse la limite de {limite}."
+            )
+
+        public_id = f"CODE/projets/{uuid4().hex}"
+
+        resultat = cloudinary.uploader.upload(
+            BytesIO(contenu),
+            public_id=public_id,
+            resource_type=type_ressource,
+            overwrite=False,
+            invalidate=True,
+        )
+
+        vrai_public_id = resultat.get("public_id") or public_id
+        ressources.append((vrai_public_id, type_ressource))
+
+        url = resultat.get("secure_url")
+        if not url:
+            raise RuntimeError("URL Cloudinary absente.")
+
+        medias_db.append({
+            "media_type": type_ressource,
+            "url": url,
+            "public_id": vrai_public_id,
+            "caption": None,
+            "display_order": ordre,
+        })
+
+    return medias_db, ressources
+
+
+def nettoyer_medias_cloudinary(ressources):
+    for public_id, resource_type in ressources:
+        try:
+            cloudinary.uploader.destroy(
+                public_id,
+                resource_type=resource_type,
+                invalidate=True,
+            )
+        except Exception:
+            logger.exception(
+                "Nettoyage Cloudinary impossible : %s",
+                public_id
+            )
+
+
+# ==========================================================
+# ADMIN — CRÉER DIRECTEMENT UN PROJET PUBLIÉ
+# ==========================================================
+
+@router.post("/admin/creer", status_code=status.HTTP_201_CREATED)
+async def creer_projet_admin(
+    titre: str = Form(...),
+    description: str = Form(...),
+    pays: str = Form(...),
+    categorie: Optional[str] = Form(None),
+    probleme: Optional[str] = Form(None),
+    solution: Optional[str] = Form(None),
+    vision: Optional[str] = Form(None),
+    impact: Optional[str] = Form(None),
+    medias: Optional[List[UploadFile]] = File(None),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    verifier_admin(current_user)
+
+    if not titre.strip() or not description.strip() or not pays.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Le titre, la description et le pays sont obligatoires."
+        )
+
+    fichiers = medias or []
+    if len(fichiers) > 5:
+        raise HTTPException(
+            status_code=400,
+            detail="Vous pouvez joindre au maximum 5 médias."
+        )
+
+    ressources = []
+
+    try:
+        projet = ProjectIdea(
+            nom=current_user.nom,
+            prenom=current_user.prenom,
+            email=current_user.email,
+            telephone=current_user.telephone or "Non renseigné",
+            pays=pays.strip(),
+            titre=titre.strip(),
+            description=description.strip(),
+            probleme=probleme.strip() if probleme and probleme.strip() else None,
+            solution=solution.strip() if solution and solution.strip() else None,
+            vision=vision.strip() if vision and vision.strip() else None,
+            impact=impact.strip() if impact and impact.strip() else None,
+            categorie=categorie.strip() if categorie and categorie.strip() else None,
+            statut="published",
+            consentement_publication=False,
+            declaration_droits=False,
+            date_soumission=datetime.utcnow(),
+            date_publication=datetime.utcnow(),
+        )
+
+        db.add(projet)
+        db.flush()
+
+        if fichiers:
+            configurer_cloudinary_admin()
+            donnees_medias, ressources = await televerser_medias_admin(
+                fichiers, projet.id
+            )
+
+            for media in donnees_medias:
+                db.add(ProjectMedia(project_id=projet.id, **media))
+
+        db.commit()
+        db.refresh(projet)
+
+        return {
+            "message": "Projet créé et publié.",
+            "id": projet.id,
+            "statut": projet.statut,
+            "medias": obtenir_medias_publics(db, projet.id),
+        }
+
+    except Exception as exc:
+        db.rollback()
+        nettoyer_medias_cloudinary(ressources)
+
+        if isinstance(exc, HTTPException):
+            raise
+
+        logger.exception("Erreur création projet administrateur")
+        raise HTTPException(
+            status_code=500,
+            detail="Impossible de créer le projet."
+        ) from exc
+
+
+# ==========================================================
+# ADMIN — MODIFIER UN PROJET ET SA GALERIE
+# ==========================================================
+
+@router.put("/admin/{project_id}/modifier")
+async def modifier_projet_admin(
+    project_id: int,
+    titre: str = Form(...),
+    description: str = Form(...),
+    pays: str = Form(...),
+    categorie: Optional[str] = Form(None),
+    probleme: Optional[str] = Form(None),
+    solution: Optional[str] = Form(None),
+    vision: Optional[str] = Form(None),
+    impact: Optional[str] = Form(None),
+    conserver_medias: Optional[str] = Form(None),
+    medias: Optional[List[UploadFile]] = File(None),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    verifier_admin(current_user)
+
+    projet = db.query(ProjectIdea).filter(
+        ProjectIdea.id == project_id
+    ).first()
+
+    if not projet:
+        raise HTTPException(status_code=404, detail="Projet introuvable.")
+
+    if not titre.strip() or not description.strip() or not pays.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Le titre, la description et le pays sont obligatoires."
+        )
+
+    try:
+        ids_conserves = None
+        if conserver_medias is not None:
+            ids_conserves = json.loads(conserver_medias)
+            if not isinstance(ids_conserves, list):
+                raise ValueError("Liste de médias invalide.")
+            ids_conserves = [int(x) for x in ids_conserves]
+
+        medias_existants = db.query(ProjectMedia).filter(
+            ProjectMedia.project_id == project_id
+        ).all()
+
+        if ids_conserves is None:
+            ids_conserves = [m.id for m in medias_existants]
+
+        ids_existants = {m.id for m in medias_existants}
+        if not set(ids_conserves).issubset(ids_existants):
+            raise HTTPException(
+                status_code=400,
+                detail="Un média sélectionné n'appartient pas à ce projet."
+            )
+
+        fichiers = medias or []
+        if len(ids_conserves) + len(fichiers) > 5:
+            raise HTTPException(
+                status_code=400,
+                detail="Un projet ne peut pas contenir plus de 5 médias."
+            )
+
+    except (ValueError, TypeError, json.JSONDecodeError) as exc:
+        raise HTTPException(
+            status_code=400,
+            detail="La liste des médias conservés est invalide."
+        ) from exc
+
+    ressources_nouvelles = []
+    ressources_a_supprimer = []
+
+    try:
+        projet.titre = titre.strip()
+        projet.description = description.strip()
+        projet.pays = pays.strip()
+        projet.categorie = categorie.strip() if categorie and categorie.strip() else None
+        projet.probleme = probleme.strip() if probleme and probleme.strip() else None
+        projet.solution = solution.strip() if solution and solution.strip() else None
+        projet.vision = vision.strip() if vision and vision.strip() else None
+        projet.impact = impact.strip() if impact and impact.strip() else None
+
+        for media in medias_existants:
+            if media.id not in ids_conserves:
+                ressources_a_supprimer.append(
+                    (media.public_id, media.media_type)
+                )
+                db.delete(media)
+
+        if fichiers:
+            configurer_cloudinary_admin()
+            donnees_medias, ressources_nouvelles = await televerser_medias_admin(
+                fichiers, projet.id
+            )
+
+            ordre_depart = len(ids_conserves)
+            for index, donnees in enumerate(donnees_medias):
+                donnees["display_order"] = ordre_depart + index
+                db.add(ProjectMedia(project_id=projet.id, **donnees))
+
+        db.commit()
+        db.refresh(projet)
+
+        # Les fichiers distants ne sont supprimés qu'après validation SQL.
+        nettoyer_medias_cloudinary(ressources_a_supprimer)
+
+        return {
+            "message": "Projet modifié.",
+            "id": projet.id,
+            "medias": obtenir_medias_publics(db, projet.id),
+        }
+
+    except Exception as exc:
+        db.rollback()
+        nettoyer_medias_cloudinary(ressources_nouvelles)
+
+        if isinstance(exc, HTTPException):
+            raise
+
+        logger.exception("Erreur modification projet administrateur")
+        raise HTTPException(
+            status_code=500,
+            detail="Impossible de modifier le projet."
+        ) from exc
+
+
+
 # PROJET PUBLIÉ — PUBLIC
 # ==========================================================
 
@@ -726,5 +1361,6 @@ def get_projet_public(
 
         categorie=projet.categorie,
 
-        date_publication=projet.date_publication
+        date_publication=projet.date_publication,
+        medias=obtenir_medias_publics(db, projet.id),
     )

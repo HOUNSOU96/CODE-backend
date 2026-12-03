@@ -46,6 +46,8 @@ from routes.question_messages import router as question_messages_router
 from routes.ia import router as ia_router
 from pydantic import BaseModel, ConfigDict, Field
 from routes.school import router as school_router
+from routes.gestion_questions import router as gestion_questions_router
+from routes.universal_learning import router as universal_learning_router
 
 
 # -------------------- Initialisation -------------------- #
@@ -58,6 +60,7 @@ RESULTATS_FILE = os.path.join(DATA_DIR, "resultats.json")
 QUESTIONS_FILE = os.path.join(DATA_DIR, "questions.json")
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 os.makedirs(STATIC_DIR, exist_ok=True)
+os.makedirs(os.path.join(BASE_DIR, "Images"), exist_ok=True)
 
 app = FastAPI()
 
@@ -67,7 +70,7 @@ if not os.path.exists(STATIC_DIR):
     print(f"Erreur : le dossier {STATIC_DIR} n'existe pas !")
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
-app.mount("/images", StaticFiles(directory="Images"), name="images")
+app.mount("/images", StaticFiles(directory=os.path.join(BASE_DIR, "Images"), check_dir=False), name="images")
 
 app.include_router(activation_router)
 app.include_router(document_jobs_router)
@@ -209,21 +212,21 @@ announcements: List[Announcement] = [
         type="alerte",
         message="📩 Cette plateforme est purement éducative.",
         start_date=datetime(2026, 8, 28),
-        end_date=datetime(2026, 12, 30),
+        end_date=datetime(2026, 11, 27),
     ),
     Announcement(
         id=2,
         type="avantage",
         message="📩 Pour nous soutenir, contactez-nous par WhatsApp : +229 01 61 86 64 53     ou    par mail : deogratiashounsou@gmail.com",
         start_date=datetime(2026, 8, 28),
-        end_date=datetime(2026, 12, 31),
+        end_date=datetime(2026, 11, 27),
     ),
     Announcement(
         id=3,
         type="info",
         message="📩 Pour vos différentes publicités, contactez-nous par WhatsApp : +229 01 61 86 64 53 (HOUNSOU Déo-Gratias S.)     ou    par mail : deogratiashounsou@gmail.com",
         start_date=datetime(2026, 8, 28),
-        end_date=datetime(2026, 12, 31),
+        end_date=datetime(2026, 11, 27),
     ),
 ]
 
@@ -309,6 +312,8 @@ app.include_router(question_messages_router)
 app.include_router(ia_router)
 
 app.include_router(school_router)
+app.include_router(gestion_questions_router, prefix="/api/gestion-questions", tags=["Gestion des questions"])
+app.include_router(universal_learning_router)
 # -------------------- Debug Middleware -------------------- #
 async def update_last_seen_in_db(user_id: int):
     db = next(get_db())
@@ -2927,7 +2932,10 @@ def get_remediation_videos(niveau: str = Query(...)):
         "notions": v.get("notions"),
         "prerequis": v.get("prerequis"),
         "enseignant": v.get("enseignant"),
-        "questions": v.get("questions"),
+        "questions": [
+            q for q in (v.get("questions") or [])
+            if isinstance(q, dict) and q.get("is_active", True) is not False
+        ],
         "videoUrl": v.get("videoUrl"),
 
         # 👉 Ajout demandé : Exercices transmis au frontend
