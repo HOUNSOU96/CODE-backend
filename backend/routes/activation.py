@@ -2001,8 +2001,19 @@ async def activate_document(
 
             if dispatch_response.status_code != 204:
                 logger.error(
-                    "Échec du déclenchement GitHub Actions : HTTP %s",
+                    "ÉCHEC GITHUB ACTIONS | "
+                    "HTTP=%s | "
+                    "REPO=%s | "
+                    "WORKFLOW=%s | "
+                    "REF=%s | "
+                    "RESPONSE=%s | "
+                    "REQUEST_ID=%s",
                     dispatch_response.status_code,
+                    CODE_DOCUMENTS_REPO,
+                    "generate-personalized-pdf.yml",
+                    CODE_DOCUMENTS_WORKFLOW_REF,
+                    dispatch_response.text[:2000],
+                    dispatch_response.headers.get("X-GitHub-Request-Id"),
                 )
                 job.status = "failed"
                 job.error_code = "PDF_GENERATION_FAILED"
