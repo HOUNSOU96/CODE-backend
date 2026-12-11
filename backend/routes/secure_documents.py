@@ -88,7 +88,7 @@ def require_mobile_device(
     device: UserDevice,
 ) -> UserDevice:
     """
-    Autorise uniquement les téléphones et tablettes enregistrés.
+    Autorise les téléphones, tablettes et ordinateurs enregistrés.
     Les vérifications d'activation et d'autorisation du document
     restent effectuées séparément.
     """
@@ -228,7 +228,7 @@ def get_my_secure_documents(
 
     return {
         "documents": documents,
-        "mobile_only": True,
+        "mobile_only": False,
     }
 
 
