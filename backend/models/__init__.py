@@ -37,6 +37,12 @@ from .document_version import DocumentVersion
 
 from .order import Order
 from .teacher_subject import TeacherSubject
+from .boutique_products import BusinessProduct, BusinessProductImage
+from .boutique_receipts import (
+    BusinessReceiptRequest,
+    BusinessReceipt,
+    BusinessReceiptEvent,
+)
 from .user_question import UserQuestion
 from .question_message import QuestionMessage
 from .universal_learning import (
@@ -265,3 +271,36 @@ def import_json_to_db(
                 f"❌ Fichier {video_questions_file} "
                 "non trouvé."
             )
+# Modèles de la Boutique CODE
+from .boutique import (
+    Business,
+    Wallet,
+    PersonalCard,
+    BusinessCard,
+    CustomerBusinessCard,
+    WalletTransaction,
+    WalletRechargeRequest,
+)
+
+
+from .boutique import (
+    BoutiqueConnectionPricing,
+    BusinessContactRequest,
+)
+
+# Modèles de communication client-entreprise CODE
+from .communication import (
+    CommunicationConversation,
+    CommunicationMessage,
+    CommunicationAttachment,
+    CommunicationCall,
+)
+
+# Modèles de musique d'ambiance de la Boutique CODE
+from .boutique_music import (
+    BoutiqueMusicVideo,
+    BusinessMusicSelection,
+)
+from .boutique_music import BoutiqueMusicPricing
+
+from .boutique_music import BoutiqueMusicSettings

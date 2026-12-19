@@ -13,6 +13,12 @@ from apscheduler.schedulers.background import BackgroundScheduler
 from zoneinfo import ZoneInfo
 import logging
 import requests
+from routes.boutique_entreprises import router as boutique_entreprises_router
+from routes.boutique_products import router as boutique_products_router
+from routes.boutique_cartes_clients import router as boutique_cartes_clients_router
+from routes.boutique_mise_en_relation import router as boutique_mise_en_relation_router
+from routes.boutique_receipts import router as boutique_receipts_router
+from routes.boutique_music import router as boutique_music_router
 import random
 from routes.activation import router as activation_router
 from routes.document_jobs import router as document_jobs_router
@@ -39,7 +45,6 @@ from utils.tests import sauvegarder_test, charger_test, supprimer_test
 from models.user import User
 from dependencies import get_current_user
 from routes import  progression, remediation_progress, auth, products
-from models import init_models
 import unicodedata
 from routes.admin_dashboard import router as admin_dashboard_router
 from routes.question_messages import router as question_messages_router
@@ -48,10 +53,11 @@ from pydantic import BaseModel, ConfigDict, Field
 from routes.school import router as school_router
 from routes.gestion_questions import router as gestion_questions_router
 from routes.universal_learning import router as universal_learning_router
+from routes.matieres import router as matieres_router
+from routes.boutique import router as boutique_router
+from routes.communication import router as communication_router
 
 
-# -------------------- Initialisation -------------------- #
-init_models()
 load_dotenv()
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -79,6 +85,14 @@ app.include_router(document_access_router)
 app.include_router(secure_documents_router)
 app.include_router(products.router)
 app.include_router(teacher_router)
+app.include_router(boutique_router)
+app.include_router(boutique_entreprises_router)
+app.include_router(boutique_products_router)
+app.include_router(boutique_cartes_clients_router)
+app.include_router(boutique_mise_en_relation_router)
+app.include_router(boutique_receipts_router)
+app.include_router(boutique_music_router)
+app.include_router(communication_router)
 
 
 logger = logging.getLogger(__name__)
@@ -314,6 +328,7 @@ app.include_router(ia_router)
 app.include_router(school_router)
 app.include_router(gestion_questions_router, prefix="/api/gestion-questions", tags=["Gestion des questions"])
 app.include_router(universal_learning_router)
+app.include_router(matieres_router)
 # -------------------- Debug Middleware -------------------- #
 async def update_last_seen_in_db(user_id: int):
     db = next(get_db())
@@ -3132,3 +3147,4 @@ async def startup_event():
     print("🚀 Liste des routes enregistrées :")
     for route in app.router.routes:
         print(f"🛣️  {route.path} -> {route.name}")
+# Boutique CODE et système financier

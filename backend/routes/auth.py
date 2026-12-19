@@ -24,6 +24,9 @@ router = APIRouter(tags=["auth"])
 
 
 
+class CurrencyPreferenceRequest(BaseModel):
+    currency: str
+
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str
@@ -124,6 +127,7 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
         "enseignant": user.enseignant,
         "enseignant_actif": user.enseignant_actif,
         "teacher_profile_validated": user.teacher_profile_validated,
+        "preferred_currency": user.preferred_currency,
     }
 }
 
@@ -378,6 +382,7 @@ def me(current_user: User = Depends(get_current_user)):
         "enseignant": current_user.enseignant,
         "enseignant_actif": current_user.enseignant_actif,
         "teacher_profile_validated": current_user.teacher_profile_validated,
+        "preferred_currency": current_user.preferred_currency,
     }
 
 __all__ = [
@@ -392,3 +397,38 @@ __all__ = [
     "reactivate_user",
     "send_warning"
 ]
+
+
+# ============================================================
+# PREFERENCE MONETAIRE DE L'UTILISATEUR
+# ============================================================
+
+SUPPORTED_CURRENCIES = {
+    "USD", "XOF", "XAF", "EUR", "GBP", "CAD",
+    "CHF", "CNY", "JPY", "NGN", "GHS", "MAD",
+    "ZAR", "KES", "AED", "INR", "BRL", "AUD"
+}
+
+
+@router.put("/me/currency")
+def update_currency_preference(
+    data: CurrencyPreferenceRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    currency = data.currency.strip().upper()
+
+    if currency not in SUPPORTED_CURRENCIES:
+        raise HTTPException(
+            status_code=400,
+            detail="Devise non prise en charge."
+        )
+
+    current_user.preferred_currency = currency
+    db.commit()
+    db.refresh(current_user)
+
+    return {
+        "message": "Devise d'affichage mise à jour.",
+        "preferred_currency": current_user.preferred_currency
+    }

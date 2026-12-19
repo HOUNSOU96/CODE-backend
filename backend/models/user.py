@@ -20,6 +20,9 @@ class User(Base):
     nom = Column(String(100), nullable=False, index=True)
     prenom = Column(String(100), nullable=False, index=True)
     email = Column(String(255), nullable=False, unique=True, index=True)
+    preferred_currency = Column(
+        String(3), nullable=False, default="XOF", server_default="XOF"
+    )
     telephone = Column(String(50), nullable=True, index=True)
 
     sexe = Column(String(1), nullable=True)

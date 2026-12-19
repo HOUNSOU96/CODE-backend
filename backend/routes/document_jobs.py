@@ -13,6 +13,7 @@ from models.document_activation import DocumentActivation
 from models.user import User, UserStatus
 from models.user_device import UserDevice
 from models.document_device_access import DocumentDeviceAccess
+from utils.email import send_email
 
 router = APIRouter(tags=["document-generation-jobs"])
 
@@ -285,10 +286,50 @@ async def complete_job(
             pass
         raise
 
+    # Envoi du même PDF personnalisé au bénéficiaire.
+    # Une panne d'e-mail ne doit jamais annuler une activation validée.
+    email_sent = False
+    try:
+        email_result = await send_email(
+            to=activation.beneficiary_email,
+            subject="Votre document personnalisé CODE",
+            body=(
+                "Bonjour,\n\n"
+                "Votre document personnalisé CODE est disponible "
+                "en pièce jointe.\n\n"
+                "L'équipe CODE"
+            ),
+            html_body=(
+                "<p>Bonjour,</p>"
+                "<p>Votre document personnalisé CODE est disponible "
+                "en pièce jointe.</p>"
+                "<p>L'équipe CODE</p>"
+            ),
+            attachments=[
+                {
+                    "path": str(destination),
+                    "name": activation.pdf_filename or filename,
+                }
+            ],
+        )
+        email_sent = True
+        if not email_sent:
+            print(
+                "AVERTISSEMENT : envoi Brevo non confirmé "
+                f"pour l'activation {activation.id}"
+            )
+    except Exception as email_error:
+        print(
+            "AVERTISSEMENT : activation réussie, mais échec "
+            f"de l'envoi e-mail pour l'activation {activation.id}: "
+            f"{type(email_error).__name__}"
+        )
+
     return {
         "success": True,
         "status": "completed",
         "activation_id": activation.id,
+        "email_sent": email_sent,
     }
 
 

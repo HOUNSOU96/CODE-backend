@@ -14,6 +14,7 @@ load_dotenv()
 from database import Base
 
 # Charger TOUS les modèles afin qu'ils soient connus par Base.metadata
+import models as all_models
 from models.user import User
 from models.question import Question
 from models.remediation_progress import RemediationProgress
