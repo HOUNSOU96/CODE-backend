@@ -166,3 +166,40 @@ def historique_connections(
         })
 
     return result
+
+# ==========================================================
+# PORTEFEUILLE CENTRAL CODE — CONSULTATION ADMINISTRATIVE
+# ==========================================================
+
+from models.boutique import Wallet
+
+
+@router.get("/solde-central")
+def consulter_solde_central(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    if not current_user.is_admin:
+        raise HTTPException(status_code=403, detail="Accès réservé aux administrateurs")
+
+    wallet = (
+        db.query(Wallet)
+        .filter(Wallet.is_platform.is_(True))
+        .one_or_none()
+    )
+
+    if wallet is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Portefeuille central CODE introuvable"
+        )
+
+    return {
+        "balance": format(wallet.balance, ".2f"),
+        "currency": wallet.currency,
+        "status": wallet.status,
+        "updated_at": (
+            wallet.updated_at.isoformat()
+            if wallet.updated_at else None
+        )
+    }
