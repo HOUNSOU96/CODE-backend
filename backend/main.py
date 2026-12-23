@@ -16,6 +16,7 @@ import requests
 from routes.boutique_entreprises import router as boutique_entreprises_router
 from routes.boutique_products import router as boutique_products_router
 from routes.boutique_cartes_clients import router as boutique_cartes_clients_router
+from routes.boutique_verification import router as boutique_verification_router
 from routes.boutique_mise_en_relation import router as boutique_mise_en_relation_router
 from routes.boutique_receipts import router as boutique_receipts_router
 from routes.boutique_music import router as boutique_music_router
@@ -89,6 +90,7 @@ app.include_router(boutique_router)
 app.include_router(boutique_entreprises_router)
 app.include_router(boutique_products_router)
 app.include_router(boutique_cartes_clients_router)
+app.include_router(boutique_verification_router)
 app.include_router(boutique_mise_en_relation_router)
 app.include_router(boutique_receipts_router)
 app.include_router(boutique_music_router)
