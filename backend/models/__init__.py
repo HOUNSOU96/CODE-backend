@@ -304,3 +304,5 @@ from .boutique_music import (
 from .boutique_music import BoutiqueMusicPricing
 
 from .boutique_music import BoutiqueMusicSettings
+
+from .boutique import BusinessProfession, BusinessProfessionFamily

@@ -10,7 +10,7 @@ import cloudinary
 import cloudinary.uploader
 
 from fastapi import (
-    APIRouter, Depends, HTTPException,
+    APIRouter, Depends, HTTPException, Body,
     UploadFile, File, Form
 )
 from sqlalchemy.orm import Session
@@ -19,7 +19,10 @@ from sqlalchemy.exc import IntegrityError
 from database import get_db
 from dependencies import get_current_user
 from models.user import User
-from models.boutique import Business, Wallet, BusinessCard
+from models.boutique import (
+    Business, Wallet, BusinessCard,
+    BusinessProfession, BusinessProfessionFamily,
+)
 
 
 router = APIRouter(
@@ -68,6 +71,14 @@ def entreprise_dict(b, inclure_coordonnees=True):
         "accept_connection_fees": getattr(b, "accept_connection_fees", False),
         "created_at": b.created_at.isoformat() if b.created_at else None,
     }
+    metier = getattr(b, "profession_record", None)
+    famille = getattr(metier, "family", None) if metier else None
+    resultat.update({
+        "profession_id": b.profession_id,
+        "family_id": famille.id if famille else None,
+        "family_name": famille.name if famille else None,
+    })
+
     if inclure_coordonnees:
         resultat.update({
             "address": b.address,
@@ -75,6 +86,26 @@ def entreprise_dict(b, inclure_coordonnees=True):
             "email": b.email,
         })
     return resultat
+
+
+def entreprise_publique_dict(b):
+    """Informations strictement nécessaires à une vitrine publique."""
+    metier = getattr(b, "profession_record", None)
+    famille = getattr(metier, "family", None) if metier else None
+
+    return {
+        "id": b.id,
+        "name": b.name,
+        "slug": b.slug,
+        "description": b.description,
+        "profession": b.profession,
+        "profession_id": b.profession_id,
+        "family_id": famille.id if famille else None,
+        "family_name": famille.name if famille else None,
+        "city": b.city,
+        "country": b.country,
+        "logo_url": b.logo_url,
+    }
 
 
 # ==========================================================
@@ -136,7 +167,7 @@ def verifier_image_cachet(contenu, content_type):
 @router.post("")
 async def inscrire_entreprise(
     name: str = Form(...),
-    profession: str = Form(...),
+    profession_id: int = Form(...),
     description: str = Form(""),
     address: str = Form(""),
     city: str = Form(""),
@@ -150,12 +181,28 @@ async def inscrire_entreprise(
     verifier_compte(user)
 
     nom = name.strip()
-    metier = profession.strip()
 
-    if not nom or len(nom) > 200 or not metier or len(metier) > 150:
+    if not nom or len(nom) > 200:
         raise HTTPException(
             400,
-            "Le nom de l'entreprise et le métier sont obligatoires et doivent être valides."
+            "Le nom de l'entreprise est obligatoire et doit être valide."
+        )
+
+    metier_officiel = db.query(BusinessProfession).filter(
+        BusinessProfession.id == profession_id,
+        BusinessProfession.is_active.is_(True),
+    ).first()
+
+    if metier_officiel and (
+        metier_officiel.family is None
+        or not metier_officiel.family.is_active
+    ):
+        metier_officiel = None
+
+    if not metier_officiel:
+        raise HTTPException(
+            400,
+            "Le métier sélectionné est inexistant ou n'est plus disponible."
         )
 
     contenu = await stamp.read(MAX_STAMP_SIZE + 1)
@@ -198,7 +245,8 @@ async def inscrire_entreprise(
             name=nom,
             slug=slug,
             description=description.strip() or None,
-            profession=metier,
+            profession=metier_officiel.name,
+            profession_id=metier_officiel.id,
             address=address.strip() or None,
             city=city.strip() or None,
             country=country.strip() or "Bénin",
@@ -245,39 +293,76 @@ async def inscrire_entreprise(
 # ENTREPRISES PUBLIQUES
 # ==========================================================
 
+@router.get("/profession-families")
+def lister_familles_metiers(
+    db: Session = Depends(get_db),
+):
+    """Retourne les familles actives du catalogue public."""
+    familles = db.query(BusinessProfessionFamily).filter(
+        BusinessProfessionFamily.is_active.is_(True)
+    ).order_by(
+        BusinessProfessionFamily.sort_order.asc(),
+        BusinessProfessionFamily.name.asc(),
+    ).all()
+
+    resultat = []
+
+    for famille in familles:
+        nombre = db.query(BusinessProfession).filter(
+            BusinessProfession.family_id == famille.id,
+            BusinessProfession.is_active.is_(True),
+        ).count()
+
+        resultat.append({
+            "id": famille.id,
+            "name": famille.name,
+            "description": famille.description,
+            "is_active": famille.is_active,
+            "sort_order": famille.sort_order,
+            "profession_count": nombre,
+        })
+
+    return resultat
+
+
 @router.get("/professions")
 def lister_metiers(
     db: Session = Depends(get_db),
 ):
-    """Catalogue dynamique des métiers des entreprises approuvées."""
-
-    entreprises = db.query(Business.profession).filter(
-        Business.status == "approved",
-        Business.is_active.is_(True),
+    """Retourne les métiers actifs appartenant à une famille active."""
+    lignes = db.query(BusinessProfession).join(
+        BusinessProfessionFamily,
+        BusinessProfession.family_id == BusinessProfessionFamily.id,
+    ).filter(
+        BusinessProfession.is_active.is_(True),
+        BusinessProfessionFamily.is_active.is_(True),
+    ).order_by(
+        BusinessProfessionFamily.sort_order.asc(),
+        BusinessProfession.name.asc(),
     ).all()
 
-    catalogue = {}
+    resultat = []
 
-    for ligne in entreprises:
-        profession = (ligne[0] or "").strip()
+    for metier in lignes:
+        nombre = db.query(Business).filter(
+            Business.profession_id == metier.id,
+            Business.status == "approved",
+            Business.is_active.is_(True),
+        ).count()
 
-        if not profession:
-            continue
+        resultat.append({
+            "id": metier.id,
+            "name": metier.name,
+            "profession": metier.name,
+            "description": metier.description,
+            "is_active": metier.is_active,
+            "family_id": metier.family_id,
+            "family_name": metier.family.name,
+            "family_is_active": metier.family.is_active,
+            "business_count": nombre,
+        })
 
-        cle = profession.casefold()
-
-        if cle not in catalogue:
-            catalogue[cle] = {
-                "profession": profession,
-                "business_count": 0,
-            }
-
-        catalogue[cle]["business_count"] += 1
-
-    return sorted(
-        catalogue.values(),
-        key=lambda item: item["profession"].casefold()
-    )
+    return resultat
 
 
 @router.get("")
@@ -328,7 +413,7 @@ def consulter_entreprise(
     if not entreprise:
         raise HTTPException(404, "Entreprise introuvable.")
 
-    return entreprise_dict(entreprise, inclure_coordonnees=False)
+    return entreprise_publique_dict(entreprise)
 
 
 # ==========================================================
@@ -628,3 +713,341 @@ def rejeter_carte_entreprise(
     db.commit()
 
     return {"message": "Demande de carte rejetée."}
+
+
+# ==========================================================
+# ADMINISTRATION DES FAMILLES ET DU CATALOGUE DES METIERS
+# ==========================================================
+
+def famille_dict(famille, profession_count=None):
+    resultat = {
+        "id": famille.id,
+        "name": famille.name,
+        "description": famille.description,
+        "is_active": famille.is_active,
+        "sort_order": famille.sort_order,
+        "created_at": famille.created_at.isoformat() if famille.created_at else None,
+    }
+
+    if profession_count is not None:
+        resultat["profession_count"] = profession_count
+
+    return resultat
+
+
+def profession_dict(metier, business_count=None):
+    famille = metier.family
+
+    resultat = {
+        "id": metier.id,
+        "name": metier.name,
+        "profession": metier.name,
+        "description": metier.description,
+        "is_active": metier.is_active,
+        "family_id": metier.family_id,
+        "family_name": famille.name if famille else None,
+        "family_is_active": famille.is_active if famille else False,
+        "created_at": metier.created_at.isoformat() if metier.created_at else None,
+    }
+
+    if business_count is not None:
+        resultat["business_count"] = business_count
+
+    return resultat
+
+
+@router.get("/admin/profession-families")
+def admin_lister_familles(
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    verifier_admin(user)
+
+    familles = db.query(BusinessProfessionFamily).order_by(
+        BusinessProfessionFamily.sort_order.asc(),
+        BusinessProfessionFamily.name.asc(),
+    ).all()
+
+    resultat = []
+
+    for famille in familles:
+        nombre = db.query(BusinessProfession).filter(
+            BusinessProfession.family_id == famille.id
+        ).count()
+
+        resultat.append(famille_dict(famille, nombre))
+
+    return resultat
+
+
+@router.post("/admin/profession-families")
+def admin_creer_famille(
+    payload: dict = Body(...),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    verifier_admin(user)
+
+    nom = str(payload.get("name") or "").strip()
+    description = str(payload.get("description") or "").strip() or None
+    sort_order = payload.get("sort_order", 0)
+
+    if not nom or len(nom) > 150:
+        raise HTTPException(
+            400,
+            "Le nom de la famille est obligatoire et limité à 150 caractères."
+        )
+
+    if isinstance(sort_order, bool) or not isinstance(sort_order, int):
+        raise HTTPException(400, "sort_order doit être un entier.")
+
+    normalise = nom.casefold()
+
+    if db.query(BusinessProfessionFamily).filter(
+        BusinessProfessionFamily.normalized_name == normalise
+    ).first():
+        raise HTTPException(409, "Cette famille existe déjà.")
+
+    famille = BusinessProfessionFamily(
+        name=nom,
+        normalized_name=normalise,
+        description=description,
+        is_active=True,
+        sort_order=sort_order,
+    )
+
+    try:
+        db.add(famille)
+        db.commit()
+        db.refresh(famille)
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(409, "Cette famille existe déjà.")
+
+    return famille_dict(famille, 0)
+
+
+@router.patch("/admin/profession-families/{family_id}")
+def admin_modifier_famille(
+    family_id: int,
+    payload: dict = Body(...),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    verifier_admin(user)
+
+    famille = db.query(BusinessProfessionFamily).filter(
+        BusinessProfessionFamily.id == family_id
+    ).first()
+
+    if not famille:
+        raise HTTPException(404, "Famille introuvable.")
+
+    if "name" in payload:
+        nom = str(payload.get("name") or "").strip()
+
+        if not nom or len(nom) > 150:
+            raise HTTPException(400, "Nom de famille invalide.")
+
+        normalise = nom.casefold()
+
+        doublon = db.query(BusinessProfessionFamily).filter(
+            BusinessProfessionFamily.normalized_name == normalise,
+            BusinessProfessionFamily.id != family_id,
+        ).first()
+
+        if doublon:
+            raise HTTPException(409, "Cette famille existe déjà.")
+
+        famille.name = nom
+        famille.normalized_name = normalise
+
+    if "description" in payload:
+        famille.description = (
+            str(payload.get("description") or "").strip() or None
+        )
+
+    if "sort_order" in payload:
+        valeur = payload["sort_order"]
+        if isinstance(valeur, bool) or not isinstance(valeur, int):
+            raise HTTPException(400, "sort_order doit être un entier.")
+        famille.sort_order = valeur
+
+    if "is_active" in payload:
+        if not isinstance(payload["is_active"], bool):
+            raise HTTPException(400, "is_active doit être un booléen.")
+        famille.is_active = payload["is_active"]
+
+    try:
+        db.commit()
+        db.refresh(famille)
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(409, "Modification de famille impossible.")
+
+    nombre = db.query(BusinessProfession).filter(
+        BusinessProfession.family_id == famille.id
+    ).count()
+
+    return famille_dict(famille, nombre)
+
+
+@router.get("/admin/professions")
+def admin_lister_metiers(
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    verifier_admin(user)
+
+    metiers = db.query(BusinessProfession).order_by(
+        BusinessProfession.name.asc()
+    ).all()
+
+    resultat = []
+
+    for metier in metiers:
+        nombre = db.query(Business).filter(
+            Business.profession_id == metier.id
+        ).count()
+
+        resultat.append(profession_dict(metier, nombre))
+
+    return resultat
+
+
+@router.post("/admin/professions")
+def admin_creer_metier(
+    payload: dict = Body(...),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    verifier_admin(user)
+
+    nom = str(payload.get("name", "")).strip()
+    description = str(payload.get("description") or "").strip() or None
+    family_id = payload.get("family_id")
+
+    if not nom or len(nom) > 150:
+        raise HTTPException(
+            400,
+            "Le nom du métier est obligatoire et limité à 150 caractères."
+        )
+
+    if isinstance(family_id, bool) or not isinstance(family_id, int):
+        raise HTTPException(400, "Une famille valide est obligatoire.")
+
+    famille = db.query(BusinessProfessionFamily).filter(
+        BusinessProfessionFamily.id == family_id,
+        BusinessProfessionFamily.is_active.is_(True),
+    ).first()
+
+    if not famille:
+        raise HTTPException(400, "La famille sélectionnée est inexistante ou inactive.")
+
+    normalise = nom.casefold()
+
+    if db.query(BusinessProfession).filter(
+        BusinessProfession.normalized_name == normalise
+    ).first():
+        raise HTTPException(409, "Ce métier existe déjà.")
+
+    metier = BusinessProfession(
+        family_id=famille.id,
+        name=nom,
+        normalized_name=normalise,
+        description=description,
+        is_active=True,
+    )
+
+    try:
+        db.add(metier)
+        db.commit()
+        db.refresh(metier)
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(409, "Ce métier existe déjà.")
+
+    return profession_dict(metier, 0)
+
+
+@router.patch("/admin/professions/{profession_id}")
+def admin_modifier_metier(
+    profession_id: int,
+    payload: dict = Body(...),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    verifier_admin(user)
+
+    metier = db.query(BusinessProfession).filter(
+        BusinessProfession.id == profession_id
+    ).first()
+
+    if not metier:
+        raise HTTPException(404, "Métier introuvable.")
+
+    if "name" in payload:
+        nom = str(payload.get("name") or "").strip()
+
+        if not nom or len(nom) > 150:
+            raise HTTPException(400, "Nom de métier invalide.")
+
+        normalise = nom.casefold()
+
+        doublon = db.query(BusinessProfession).filter(
+            BusinessProfession.normalized_name == normalise,
+            BusinessProfession.id != profession_id,
+        ).first()
+
+        if doublon:
+            raise HTTPException(409, "Ce métier existe déjà.")
+
+        metier.name = nom
+        metier.normalized_name = normalise
+
+        # Conserver la cohérence du champ historique des entreprises.
+        db.query(Business).filter(
+            Business.profession_id == profession_id
+        ).update(
+            {Business.profession: nom},
+            synchronize_session=False,
+        )
+
+    if "description" in payload:
+        metier.description = (
+            str(payload.get("description") or "").strip() or None
+        )
+
+    if "family_id" in payload:
+        family_id = payload["family_id"]
+
+        if isinstance(family_id, bool) or not isinstance(family_id, int):
+            raise HTTPException(400, "Identifiant de famille invalide.")
+
+        famille = db.query(BusinessProfessionFamily).filter(
+            BusinessProfessionFamily.id == family_id,
+            BusinessProfessionFamily.is_active.is_(True),
+        ).first()
+
+        if not famille:
+            raise HTTPException(400, "La famille sélectionnée est inexistante ou inactive.")
+
+        metier.family_id = famille.id
+
+    if "is_active" in payload:
+        if not isinstance(payload["is_active"], bool):
+            raise HTTPException(400, "is_active doit être un booléen.")
+        metier.is_active = payload["is_active"]
+
+    try:
+        db.commit()
+        db.refresh(metier)
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(409, "Modification impossible : métier déjà existant.")
+
+    nombre = db.query(Business).filter(
+        Business.profession_id == profession_id
+    ).count()
+
+    return profession_dict(metier, nombre)

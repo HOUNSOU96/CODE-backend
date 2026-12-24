@@ -495,6 +495,88 @@ def definir_musique_gratuite(
         raise
 
 
+
+
+@router.get("/public/entreprises/{business_id}/playlist")
+def consulter_playlist_publique(
+    business_id: int,
+    db: Session = Depends(get_db),
+):
+    """
+    Playlist publique d'une vitrine d'entreprise.
+    Ne retourne aucune donnée financière ou privée.
+    Ne modifie jamais les sélections expirées.
+    """
+
+    business = db.query(Business).filter(
+        Business.id == business_id,
+        Business.status == "approved",
+        Business.is_active.is_(True),
+    ).first()
+
+    if not business:
+        raise HTTPException(404, "Vitrine indisponible.")
+
+    maintenant = datetime.utcnow()
+
+    rows = db.query(
+        BusinessMusicSelection,
+        BoutiqueMusicVideo,
+    ).join(
+        BoutiqueMusicVideo,
+        BoutiqueMusicVideo.id == BusinessMusicSelection.video_id,
+    ).filter(
+        BusinessMusicSelection.business_id == business.id,
+        BusinessMusicSelection.is_active.is_(True),
+        BusinessMusicSelection.is_free.is_(False),
+        BusinessMusicSelection.expires_at > maintenant,
+        BoutiqueMusicVideo.is_active.is_(True),
+    ).order_by(
+        BusinessMusicSelection.expires_at.asc(),
+        BusinessMusicSelection.id.asc(),
+    ).all()
+
+    selections = [
+        {
+            "video_id": video.id,
+            "title": video.title,
+            "description": video.description,
+            "youtube_video_id": video.youtube_video_id,
+        }
+        for selection, video in rows
+    ]
+
+    if selections:
+        return {
+            "mode": "paid",
+            "selections": selections,
+            "default_music": None,
+        }
+
+    config = db.query(BoutiqueMusicSettings).filter(
+        BoutiqueMusicSettings.id == 1
+    ).first()
+
+    video = None
+
+    if config and config.default_video_id:
+        video = db.query(BoutiqueMusicVideo).filter(
+            BoutiqueMusicVideo.id == config.default_video_id,
+            BoutiqueMusicVideo.is_active.is_(True),
+        ).first()
+
+    return {
+        "mode": "free",
+        "selections": [],
+        "default_music": {
+            "video_id": video.id,
+            "title": video.title,
+            "description": video.description,
+            "youtube_video_id": video.youtube_video_id,
+        } if video else None,
+    }
+
+
 @router.get("/entreprises/{business_id}/playlist")
 def consulter_playlist(
     business_id: int,

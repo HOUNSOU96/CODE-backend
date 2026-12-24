@@ -20,6 +20,14 @@ class MessageCreate(BaseModel):
     content: str = Field(min_length=1, max_length=10000)
 
 
+class AttachmentResponse(BaseModel):
+    id: int
+    url: str
+    filename: str
+    mime_type: str
+    file_size: int
+
+
 class MessageResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -29,6 +37,7 @@ class MessageResponse(BaseModel):
     message_type: str
     content: Optional[str] = None
     created_at: datetime
+    attachment: Optional[AttachmentResponse] = None
 
 
 class CallCreate(BaseModel):

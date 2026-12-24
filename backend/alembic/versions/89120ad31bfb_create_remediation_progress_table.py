@@ -17,10 +17,19 @@ depends_on = None
 
 
 def upgrade():
-    conn = op.get_bind()
-    inspector = sa.inspect(conn)
+    context = op.get_context()
 
-    if "remediation_progress" not in inspector.get_table_names():
+    if context.as_sql:
+        # En mode SQL hors ligne, l'inspection de la base est impossible.
+        creer_table = True
+    else:
+        conn = op.get_bind()
+        inspector = sa.inspect(conn)
+        creer_table = (
+            "remediation_progress" not in inspector.get_table_names()
+        )
+
+    if creer_table:
         op.create_table(
             'remediation_progress',
             sa.Column('id', sa.Integer, primary_key=True, autoincrement=True),

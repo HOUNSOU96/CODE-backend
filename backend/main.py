@@ -36,7 +36,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from fastapi import BackgroundTasks
 from dotenv import load_dotenv
-from database import get_db
+from database import get_db, SessionLocal
 from sqlalchemy.orm import Session
 from utils.email import send_email, send_email_sync
 from email.utils import make_msgid
@@ -56,7 +56,7 @@ from routes.gestion_questions import router as gestion_questions_router
 from routes.universal_learning import router as universal_learning_router
 from routes.matieres import router as matieres_router
 from routes.boutique import router as boutique_router
-from routes.communication import router as communication_router
+from routes.communication import router as communication_router, manager, expirer_appels_manques
 
 
 load_dotenv()
@@ -3105,30 +3105,130 @@ async def notify_disconnect(
    
 
 
-def send_warning_automatique():
-    db: Session = next(get_db())
-    utilisateurs = db.query(User).all()
-    
-    for user in utilisateurs:
-        # Si jamais d'avertissement n'a été envoyé ou que 21 jours se sont écoulés
-        if not user.last_warning or (datetime.utcnow() - user.last_warning).days >= 20:
-            user.last_warning = datetime.utcnow()
-            db.commit()
-            
-            subject = "Avertissement CODE"
-            content = (
-                f"Bonjour {user.nom} {user.prenom},\n\n"
-                "Vous devez renouveller votre abonnement pour ne pas avoir un accès bloqué sur CODE.\n\n"
-                "Cordialement,\nL'équipe CODE"
-            )
-            # On peut utiliser threading ou background_tasks si tu veux l'intégrer à FastAPI
-            send_email_sync(to=user.email, subject=subject, body=content)
-            print(f"Avertissement envoyé à {user.email}")
 
-# Scheduler qui s'exécute tous les jours à minuit
+# ============================================================
+# SURVEILLANCE DES APPELS SANS REPONSE
+# ============================================================
+
+communication_event_loop = None
+
+
+def traiter_appels_expirees():
+    """
+    Exécuté par APScheduler dans un thread séparé.
+    Les notifications WebSocket sont renvoyées vers la boucle
+    asyncio de FastAPI.
+    """
+    loop = communication_event_loop
+
+    if loop is None or not loop.is_running():
+        return
+
+    try:
+        appels = expirer_appels_manques()
+
+        for appel in appels:
+            evenement = {
+                "type": "call_status",
+                "call_id": appel["call_id"],
+                "status": "missed",
+            }
+
+            asyncio.run_coroutine_threadsafe(
+                manager.broadcast(
+                    appel["conversation_id"],
+                    evenement,
+                ),
+                loop,
+            )
+
+    except Exception:
+        logging.getLogger(__name__).exception(
+            "Erreur pendant l'expiration automatique des appels."
+        )
+
+
+def send_warning_automatique():
+    db: Session = SessionLocal()
+
+    try:
+        utilisateurs = db.query(User).all()
+
+        for user in utilisateurs:
+            maintenant = datetime.utcnow()
+
+            if (
+                user.last_warning
+                and (maintenant - user.last_warning).days < 20
+            ):
+                continue
+
+            try:
+                subject = "Avertissement CODE"
+
+                content = (
+                    f"Bonjour {user.nom} {user.prenom},\\n\\n"
+                    "Vous devez renouveler votre abonnement "
+                    "pour ne pas avoir un accès bloqué sur CODE.\\n\\n"
+                    "Cordialement,\\nL'équipe CODE"
+                )
+
+                # Brevo doit accepter l'envoi avant la mise à jour.
+                resultat = send_email_sync(
+                    to=user.email,
+                    subject=subject,
+                    body=content,
+                )
+
+                if not resultat:
+                    raise RuntimeError(
+                        "Brevo n'a retourné aucune confirmation."
+                    )
+
+                user.last_warning = maintenant
+                db.commit()
+
+                print(f"Avertissement envoyé à {user.email}")
+
+            except Exception:
+                db.rollback()
+                logging.getLogger(__name__).exception(
+                    "Erreur avertissement à %s",
+                    user.email,
+                )
+
+    except Exception:
+        db.rollback()
+        logging.getLogger(__name__).exception(
+            "Erreur pendant les avertissements automatiques."
+        )
+
+    finally:
+        db.close()
+
+
+# Scheduler CODE : démarrage contrôlé par le cycle de vie FastAPI
 scheduler = BackgroundScheduler()
-scheduler.add_job(send_warning_automatique, 'interval', days=1)
-scheduler.start()
+
+scheduler.add_job(
+    send_warning_automatique,
+    'interval',
+    days=1,
+    id='avertissement_automatique_code',
+    replace_existing=True,
+    max_instances=1,
+    coalesce=True,
+)
+
+scheduler.add_job(
+    traiter_appels_expirees,
+    'interval',
+    seconds=5,
+    id='expiration_appels_code',
+    replace_existing=True,
+    max_instances=1,
+    coalesce=True,
+)
 
 
 
@@ -3146,7 +3246,26 @@ scheduler.start()
 # -------------------- Startup -------------------- #
 @app.on_event("startup")
 async def startup_event():
+    global communication_event_loop
+
+    communication_event_loop = asyncio.get_running_loop()
+
+    if not scheduler.running:
+        scheduler.start()
+        print("✅ Scheduler CODE démarré.")
+
     print("🚀 Liste des routes enregistrées :")
     for route in app.router.routes:
         print(f"🛣️  {route.path} -> {route.name}")
+
+
+@app.on_event("shutdown")
+async def shutdown_event():
+    global communication_event_loop
+
+    if scheduler.running:
+        scheduler.shutdown(wait=False)
+        print("🛑 Scheduler CODE arrêté.")
+
+    communication_event_loop = None
 # Boutique CODE et système financier

@@ -114,6 +114,32 @@ def produit_dict(product, include_images=True):
     return result
 
 
+def produit_public_dict(product):
+    """Informations strictement nécessaires à une vitrine publique."""
+    return {
+        "id": product.id,
+        "name": product.name,
+        "description": product.description,
+        "public_price": (
+            float(product.public_price)
+            if product.public_price is not None else None
+        ),
+        "currency": product.currency,
+        "commercial_terms": product.commercial_terms,
+        "images": [
+            {
+                "id": image.id,
+                "url": image.image_url,
+                "position": image.position,
+            }
+            for image in sorted(
+                product.images,
+                key=lambda item: item.position
+            )
+        ],
+    }
+
+
 def verifier_proprietaire(db, business_id, user):
     business = db.query(Business).filter(
         Business.id == business_id,
@@ -314,7 +340,7 @@ def produits_publics(
         BusinessProduct.is_published.is_(True),
     ).order_by(BusinessProduct.created_at.desc()).all()
 
-    return [produit_dict(p) for p in produits]
+    return [produit_public_dict(p) for p in produits]
 
 
 # ==========================================================

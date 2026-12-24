@@ -33,3 +33,13 @@ pdfs/Déo-Gratias Sèmako_HOUNSOU_TLEG3.pdf
 
 # Fichiers PDF personnels locaux
 /pdfs/
+# Secrets et sauvegardes de bases de données
+.env
+.env.*
+!.env.example
+*.dump
+*.sql
+*.pem
+*.key
+backup_code_db.sql
+backups/

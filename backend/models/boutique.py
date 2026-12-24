@@ -9,6 +9,53 @@ from sqlalchemy.orm import relationship
 from database import Base
 
 
+
+class BusinessProfessionFamily(Base):
+    __tablename__ = "business_profession_families"
+
+    id = Column(Integer, primary_key=True)
+    name = Column(String(150), nullable=False)
+    normalized_name = Column(String(150), nullable=False, unique=True)
+    description = Column(Text, nullable=True)
+    is_active = Column(Boolean, nullable=False, default=True,
+                       server_default="true")
+    sort_order = Column(Integer, nullable=False, default=0,
+                        server_default="0")
+    created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+
+    professions = relationship(
+        "BusinessProfession",
+        back_populates="family",
+    )
+
+
+class BusinessProfession(Base):
+    __tablename__ = "business_professions"
+
+    id = Column(Integer, primary_key=True)
+    family_id = Column(
+        Integer,
+        ForeignKey("business_profession_families.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    family = relationship(
+        "BusinessProfessionFamily",
+        back_populates="professions",
+    )
+    name = Column(String(150), nullable=False)
+    normalized_name = Column(String(150), nullable=False, unique=True, index=True)
+    description = Column(Text, nullable=True)
+    is_active = Column(Boolean, nullable=False, default=True, server_default="true")
+    created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+
+    businesses = relationship(
+        "Business",
+        back_populates="profession_record",
+        foreign_keys="Business.profession_id",
+    )
+
+
 class Business(Base):
     __tablename__ = "businesses"
 
@@ -21,6 +68,17 @@ class Business(Base):
     slug = Column(String(220), nullable=False, unique=True, index=True)
     description = Column(Text)
     profession = Column(String(150), nullable=False)
+    profession_id = Column(
+        Integer,
+        ForeignKey("business_professions.id", ondelete="RESTRICT"),
+        nullable=True,
+        index=True,
+    )
+    profession_record = relationship(
+        "BusinessProfession",
+        back_populates="businesses",
+        foreign_keys=[profession_id],
+    )
     address = Column(String(300))
     city = Column(String(100))
     country = Column(String(100), default="Bénin")
